@@ -6,6 +6,14 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/hasil-pencarian', function () {
+    return view('hasil-pencarian');
+})->name('hasil-pencarian');
+
+Route::get('/cari', function () {
+    return redirect('/hasil-pencarian' . (request('q') ? '?q=' . urlencode(request('q')) : ''));
+});
+
 Route::get('/tanya-relawan', function () {
     return view('tanya-relawan');
 })->name('tanya-relawan');
