@@ -14,6 +14,10 @@ Route::get('/cari', function () {
     return redirect('/hasil-pencarian' . (request('q') ? '?q=' . urlencode(request('q')) : ''));
 });
 
+Route::get('/katalog', function () {
+    return view('katalog');
+})->name('katalog');
+
 Route::get('/tanya-relawan', function () {
     return view('tanya-relawan');
 })->name('tanya-relawan');
@@ -30,6 +34,6 @@ Route::get('/panduan-detail', function () {
     return view('panduan-detail');
 })->name('panduan.detail');
 
-Route::get('/panduan/{slug?}', function () {
-    return view('panduan-detail');
+Route::get('/panduan/{slug?}', function ($slug = null) {
+    return view('panduan-detail', ['slug' => $slug]);
 })->name('panduan.show');

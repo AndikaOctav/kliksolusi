@@ -99,7 +99,7 @@
                 <a href="/" class="py-2 font-medium text-brand-secondary hover:text-brand-dark transition-colors">
                     Beranda
                 </a>
-                <a href="/#panduan-populer" aria-current="page" class="relative py-2 font-bold text-brand-dark">
+                <a href="/katalog" aria-current="page" class="relative py-2 font-bold text-brand-dark">
                     Katalog Panduan
                     <span class="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-brand-dark rounded-full" aria-hidden="true"></span>
                 </a>

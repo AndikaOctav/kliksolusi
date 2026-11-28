@@ -95,7 +95,7 @@
                     Beranda
                     <span class="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-brand-dark rounded-full" aria-hidden="true"></span>
                 </a>
-                <a href="#panduan-populer" class="py-2 font-medium text-brand-secondary hover:text-brand-dark transition-colors">
+                <a href="/katalog" class="py-2 font-medium text-brand-secondary hover:text-brand-dark transition-colors">
                     Katalog Panduan
                 </a>
                 <a href="/tanya-relawan" class="py-2 font-medium text-brand-secondary hover:text-brand-dark transition-colors">

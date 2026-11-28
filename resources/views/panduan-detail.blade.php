@@ -1,352 +1,557 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cara Menggabungkan File PDF Menjadi Satu Dokumen Tanpa Aplikasi - Klik Solusi</title>
-    <!-- Google Fonts: Plus Jakarta Sans -->
+    <title>Detail Panduan Visual - Klik Solusi</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS CDN -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
                     },
                     colors: {
                         brand: {
                             dark: '#1E1E2D',
-                            accent: '#6C5CE7',
+                            darkHover: '#11111B',
                             canvas: '#F8F9FA',
                             surface: '#FFFFFF',
+                            subtle: '#F1F5F9',
+                            banner: '#F3F4F9',
                             border: '#E2E8F0',
-                            borderDark: '#CBD5E1',
-                            muted: '#8F92A1',
+                            borderStrong: '#CBD5E1',
+                            text: '#1E1E2D',
                             secondary: '#475569',
-                            success: '#00B894'
+                            muted: '#64748B',
+                            successBg: '#ECFDF5',
+                            successText: '#047857',
+                            tipBg: '#FEFCE8',
+                            tipBorder: '#FEF08A',
+                            tipText: '#854D0E',
                         }
                     }
                 }
             }
         }
     </script>
-    <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background-color: #F8F9FA;
+            color: #1E1E2D;
+        }
+
+        a[href],
+        button:not(:disabled),
+        summary,
+        select:not(:disabled),
+        label[for],
+        [role="button"] {
+            cursor: pointer;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+        }
+
+        :focus-visible {
+            outline: 2px solid #1E1E2D;
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
 </head>
-<body class="bg-brand-canvas text-brand-dark font-sans antialiased min-h-screen flex flex-col justify-between">
+<body class="min-h-screen flex flex-col antialiased bg-brand-canvas text-brand-text overflow-x-hidden">
+    @php
+        $guides = [
+            'ubah-dokumen-word-ke-pdf' => [
+                'category' => 'Dokumen & Office',
+                'duration' => '3 Menit',
+                'level' => 'Pemula',
+                'title' => 'Cara Mengubah Dokumen Word Menjadi PDF Tanpa Perlu Install Aplikasi',
+                'breadcrumb' => 'Cara Mengubah Dokumen Word Menjadi PDF',
+                'updated' => '14 November 2026',
+                'steps' => [
+                    [
+                        'num' => '01',
+                        'title' => 'Buka File Word di Laptop atau Aplikasi HP Anda',
+                        'desc' => 'Buka berkas dokumen Word (.docx) yang ingin Anda ubah. Pastikan seluruh isi tulisan, gambar, tabel, dan tanda tangan digital sudah rapi dan tidak ada halaman kosong.',
+                        'tip' => 'Tips: Tekan tombol Save (Ctrl + S) sebelum ekspor agar revisi terakhir tidak hilang.',
+                        'caption' => 'Ilustrasi: Menu File > Dokumen Word',
+                        'icon' => 'doc',
+                    ],
+                    [
+                        'num' => '02',
+                        'title' => "Pilih Menu File, lalu Klik 'Save As' atau 'Export'",
+                        'desc' => 'Di pojok kiri atas aplikasi Word, klik tab File. Dari menu samping yang muncul, pilih opsi Export (Ekspor) atau Save As (Simpan Sebagai) sesuai versi aplikasi Word Anda.',
+                        'tip' => "Tips: Memilih opsi 'Export' menghasilkan file PDF berukuran lebih ringkas dan tajam.",
+                        'caption' => 'Ilustrasi: Menu File > Export / Create PDF',
+                        'icon' => 'export',
+                    ],
+                    [
+                        'num' => '03',
+                        'title' => "Pilih Format 'PDF (*.pdf)' & Tentukan Lokasi Penyimpanan",
+                        'desc' => "Pada kotak dialog penyimpanan, cari dropdown 'Save as type' lalu ubah pilihannya menjadi 'PDF (*.pdf)'. Pilih folder yang mudah diingat (misalnya Desktop atau Downloads).",
+                        'tip' => 'Tips: Jangan gunakan simbol khusus (#, %, &) pada nama file agar sistem tidak menolak dokumen.',
+                        'caption' => 'Ilustrasi: Dialog Pemilihan Ekstensi PDF',
+                        'icon' => 'folder',
+                    ],
+                    [
+                        'num' => '04',
+                        'title' => "Klik Tombol 'Publish' / 'Save' dan Periksa Hasil PDF Baru",
+                        'desc' => "Klik tombol 'Publish' atau 'Save'. Aplikasi akan memproses konversi selama beberapa detik dan membuka file PDF baru secara otomatis di pembaca dokumen Anda.",
+                        'tip' => 'Tips: Gulir seluruh halaman PDF baru untuk memastikan format huruf dan margin tidak bergeser.',
+                        'caption' => 'Ilustrasi: Dokumen PDF Sukses Terbuka',
+                        'icon' => 'download',
+                    ],
+                ],
+            ],
+            'mengatasi-memori-hp-penuh' => [
+                'category' => 'Perangkat & HP',
+                'duration' => '4 Menit',
+                'level' => 'Pemula',
+                'title' => 'Mengatasi Memori HP Penuh Terus Padahal Galeri Foto Sudah Bersih',
+                'breadcrumb' => 'Mengatasi Memori HP Penuh',
+                'updated' => '12 November 2026',
+                'steps' => [
+                    [
+                        'num' => '01',
+                        'title' => 'Periksa Rincian Penyimpanan di Pengaturan HP',
+                        'desc' => 'Buka Pengaturan (Settings) lalu pilih menu Penyimpanan (Storage). Lihat bagian mana yang paling banyak memakan ruang, biasanya berasal dari Aplikasi atau Berkas Lainnya.',
+                        'tip' => 'Tips: Jangan langsung menghapus aplikasi penting; cek dulu ukuran cache-nya.',
+                        'caption' => 'Ilustrasi: Menu Pengaturan > Penyimpanan',
+                        'icon' => 'doc',
+                    ],
+                    [
+                        'num' => '02',
+                        'title' => 'Bersihkan Cache Aplikasi Media Sosial & Browser',
+                        'desc' => 'Buka Daftar Aplikasi, pilih aplikasi yang ukurannya besar seperti WhatsApp, TikTok, atau Chrome, lalu tekan menu Penyimpanan dan pilih Hapus Cache (Clear Cache).',
+                        'tip' => 'Tips: Pilih "Hapus Cache", bukan "Hapus Data", agar akun dan chat tidak ikut terhapus.',
+                        'caption' => 'Ilustrasi: Info Aplikasi > Hapus Cache',
+                        'icon' => 'export',
+                    ],
+                    [
+                        'num' => '03',
+                        'title' => 'Cek Folder Sampah (Trash) di Galeri & File Manager',
+                        'desc' => 'Foto atau video yang baru dihapus sering kali masih tersimpan di folder Sampah selama 30 hari. Buka Galeri > Sampah lalu kosongkan secara permanen.',
+                        'tip' => 'Tips: Pastikan tidak ada foto penting di folder Sampah sebelum mengosongkannya.',
+                        'caption' => 'Ilustrasi: Galeri > Folder Sampah',
+                        'icon' => 'folder',
+                    ],
+                    [
+                        'num' => '04',
+                        'title' => 'Hapus Berkas Unduhan Lama di Folder Downloads',
+                        'desc' => 'Buka aplikasi File Saya / Files, masuk ke folder Downloads, lalu hapus dokumen PDF atau installer lama yang sudah tidak dibutuhkan.',
+                        'tip' => 'Tips: Lakukan pengecekan folder Downloads sebulan sekali agar memori tetap lega.',
+                        'caption' => 'Ilustrasi: File Manager > Folder Downloads',
+                        'icon' => 'download',
+                    ],
+                ],
+            ],
+        ];
 
-    <!-- 1. NAVBAR -->
-    <header class="bg-white border-b border-brand-border sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between">
-            <!-- Brand Logo -->
-            <div class="flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-lg bg-brand-dark flex items-center justify-center text-white">
-                    <i data-lucide="zap" class="w-5 h-5"></i>
-                </div>
-                <a href="/" class="text-xl font-bold tracking-tight text-brand-dark">
-                    Klik Solusi<span class="text-brand-accent">.id</span>
+        $slugKey = isset($slug) && isset($guides[$slug]) ? $slug : 'ubah-dokumen-word-ke-pdf';
+        $guide = $guides[$slugKey];
+    @endphp
+
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:bg-brand-dark focus:text-white focus:rounded-lg focus:text-sm focus:font-semibold">
+        Langsung ke konten utama
+    </a>
+
+    <!-- NAVBAR -->
+    <header class="bg-brand-surface border-b border-brand-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-3 shrink-0 rounded-lg py-1">
+                <span class="w-9 h-9 rounded-xl bg-brand-dark flex items-center justify-center text-white" aria-hidden="true">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                </span>
+                <span class="text-lg sm:text-xl font-bold tracking-tight text-brand-dark">Klik Solusi</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-7 text-sm" aria-label="Navigasi utama">
+                <a href="/" class="py-2 font-medium text-brand-secondary hover:text-brand-dark transition-colors">
+                    Beranda
                 </a>
-            </div>
-
-            <!-- Nav Links -->
-            <nav class="hidden md:flex items-center space-x-8 text-[13.5px]">
-                <a href="/" class="text-brand-secondary hover:text-brand-dark font-medium transition">Beranda</a>
-                <a href="/katalog" class="text-brand-dark font-bold border-b-2 border-brand-dark pb-1">Katalog Panduan</a>
-                <a href="/tanya-relawan" class="text-brand-secondary hover:text-brand-dark font-medium transition">Tanya Relawan</a>
-                <a href="/tentang" class="text-brand-secondary hover:text-brand-dark font-medium transition">Tentang Kami</a>
-                <a href="/tanya-relawan#lacak" class="text-brand-secondary hover:text-brand-dark font-medium transition">Lacak Tiket</a>
+                <a href="/katalog" aria-current="page" class="relative py-2 font-bold text-brand-dark">
+                    Katalog Panduan
+                    <span class="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-brand-dark rounded-full" aria-hidden="true"></span>
+                </a>
+                <a href="/tanya-relawan" class="py-2 font-medium text-brand-secondary hover:text-brand-dark transition-colors">
+                    Tanya Relawan
+                </a>
+                <a href="/tentang" class="py-2 font-medium text-brand-secondary hover:text-brand-dark transition-colors">
+                    Tentang KlikSolusi
+                </a>
             </nav>
 
-            <!-- Action CTA -->
-            <div class="flex items-center space-x-3">
-                <a href="/tanya-relawan" class="inline-flex items-center px-4 py-2 text-xs font-semibold rounded-lg text-white bg-brand-dark hover:bg-black transition shadow-sm">
-                    <span>Tanya Relawan</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 ml-1.5"></i>
-                </a>
-            </div>
+            <!-- Mobile Menu Toggle -->
+            <button
+                type="button"
+                id="mobile-menu-btn"
+                class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-brand-border bg-brand-surface text-brand-dark hover:bg-brand-subtle transition-colors"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+                aria-label="Buka menu navigasi"
+            >
+                <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
         </div>
+
+        <!-- Mobile Navigation Panel -->
+        <nav id="mobile-menu" class="hidden md:hidden border-t border-brand-border bg-brand-surface px-4 py-3 space-y-1" aria-label="Navigasi seluler">
+            <a href="/" class="flex items-center min-h-[44px] px-3 rounded-lg text-brand-secondary hover:bg-brand-subtle hover:text-brand-dark font-medium text-sm transition-colors">
+                Beranda
+            </a>
+            <a href="/katalog" aria-current="page" class="flex items-center min-h-[44px] px-3 rounded-lg bg-brand-subtle text-brand-dark font-bold text-sm">
+                Katalog Panduan
+            </a>
+            <a href="/tanya-relawan" class="flex items-center min-h-[44px] px-3 rounded-lg text-brand-secondary hover:bg-brand-subtle hover:text-brand-dark font-medium text-sm transition-colors">
+                Tanya Relawan
+            </a>
+            <a href="/tentang" class="flex items-center min-h-[44px] px-3 rounded-lg text-brand-secondary hover:bg-brand-subtle hover:text-brand-dark font-medium text-sm transition-colors">
+                Tentang KlikSolusi
+            </a>
+        </nav>
     </header>
 
-    <!-- 2. MAIN CONTAINER: 1 KOLOM FOKUS MEMBACA DI TENGAH (MAX-W-4XL) -->
-    <main class="flex-1 py-10 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-4xl mx-auto">
+    <main id="main-content" class="flex-1 py-6 sm:py-8">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- BREADCRUMB -->
+            <nav aria-label="Breadcrumb" class="text-xs text-brand-muted mb-4">
+                <ol class="flex items-center gap-1.5 flex-wrap">
+                    <li>
+                        <a href="/" class="hover:text-brand-dark hover:underline underline-offset-4 transition-colors">Beranda</a>
+                    </li>
+                    <li aria-hidden="true">&gt;</li>
+                    <li>
+                        <a href="/katalog" class="hover:text-brand-dark hover:underline underline-offset-4 transition-colors">{{ $guide['category'] }}</a>
+                    </li>
+                    <li aria-hidden="true">&gt;</li>
+                    <li class="text-brand-secondary font-medium" aria-current="page">{{ $guide['breadcrumb'] }}</li>
+                </ol>
+            </nav>
 
-            <!-- 2.1 BREADCRUMB & HEADER -->
-            <div class="mb-8">
-                <!-- Tombol Kembali ke Katalog -->
-                <a href="/katalog" class="inline-flex items-center text-xs font-semibold text-brand-secondary hover:text-brand-dark mb-4 group transition">
-                    <i data-lucide="arrow-left" class="w-4 h-4 mr-1.5 transition-transform group-hover:-translate-x-1"></i>
-                    <span>Kembali ke Katalog Panduan</span>
-                </a>
-
-                <div class="flex flex-wrap items-center gap-2 mb-3">
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        <i data-lucide="file-text" class="w-3.5 h-3.5 mr-1.5"></i>
-                        Dokumen & PDF
-                    </span>
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-brand-secondary">
-                        <i data-lucide="clock" class="w-3 h-3 mr-1"></i>
-                        Estimasi: 3 Menit
-                    </span>
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-purple-50 text-brand-accent">
-                        <i data-lucide="users" class="w-3 h-3 mr-1"></i>
-                        1.240+ Orang Terbantu
-                    </span>
-                </div>
-
-                <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-dark leading-tight tracking-tight mb-4">
-                    Cara Menggabungkan Beberapa File PDF Menjadi Satu Dokumen Tanpa Perlu Install Aplikasi
-                </h1>
-
-                <!-- Meta info -->
-                <div class="flex flex-wrap items-center text-xs text-brand-muted gap-y-2 gap-x-6 pb-6 border-b border-brand-border">
-                    <div class="flex items-center">
-                        <i data-lucide="calendar" class="w-3.5 h-3.5 mr-1.5 text-brand-secondary"></i>
-                        <span>Diperbarui pada <strong>14 November 2026</strong></span>
-                    </div>
-                    <div class="flex items-center">
-                        <i data-lucide="shield-check" class="w-3.5 h-3.5 mr-1.5 text-emerald-600"></i>
-                        <span>Diverifikasi oleh Tim Relawan Digital</span>
-                    </div>
-                    <div class="flex items-center">
-                        <i data-lucide="device-laptop" class="w-3.5 h-3.5 mr-1.5 text-brand-secondary"></i>
-                        <span>Bisa di HP Maupun Laptop / Komputer</span>
-                    </div>
-                </div>
-
-                <!-- Ringkasan Cepat -->
-                <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-white border border-brand-border shadow-sm flex items-start space-x-3">
-                    <div class="w-9 h-9 rounded-xl bg-purple-100 text-brand-accent flex items-center justify-center shrink-0 mt-0.5">
-                        <i data-lucide="sparkles" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-sm font-bold text-brand-dark">Kapan Anda Membutuhkan Panduan Ini?</h2>
-                        <p class="text-xs sm:text-sm text-brand-secondary mt-1 leading-relaxed">
-                            Ketika Anda ingin mengirimkan berkas lamaran kerja, tugas sekolah/kuliah, atau syarat administrasi berkas yang mewajibkan seluruh ijazah, KTP, dan sertifikat disatukan dalam satu dokumen PDF tunggal tanpa harus membayar software mahal.
-                        </p>
-                    </div>
-                </div>
+            <!-- METADATA PILLS -->
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-brand-successBg text-brand-successText text-xs font-semibold">
+                    {{ $guide['category'] }}
+                </span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-brand-subtle border border-brand-border text-brand-secondary text-xs font-medium">
+                    Estimasi: {{ $guide['duration'] }}
+                </span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-brand-subtle border border-brand-border text-brand-secondary text-xs font-medium">
+                    Tingkat: {{ $guide['level'] }}
+                </span>
             </div>
 
-            <!-- 2.2 LANGKAH-LANGKAH PENYELESAIAN (STEP-BY-STEP) -->
-            <div class="space-y-8 mb-12">
+            <!-- TITLE & SUB-META -->
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-dark leading-snug">
+                {{ $guide['title'] }}
+            </h1>
+            <p class="mt-2 text-xs sm:text-sm text-brand-muted">
+                Diperbarui pada {{ $guide['updated'] }} &middot; Diverifikasi oleh Tim Relawan Digital &middot; Bisa di HP Maupun Laptop
+            </p>
 
-                <!-- LANGKAH 1 -->
-                <div class="bg-white rounded-3xl border border-brand-border p-6 sm:p-8 shadow-sm">
-                    <div class="flex items-center space-x-4 mb-4">
-                        <div class="w-12 h-12 rounded-2xl bg-brand-dark text-white flex items-center justify-center text-lg font-black shrink-0">
-                            01
+            <!-- STEPS LIST -->
+            <ol class="mt-6 sm:mt-8 space-y-5" aria-label="Langkah-langkah panduan">
+                @foreach ($guide['steps'] as $step)
+                <li class="bg-brand-surface rounded-2xl border border-brand-border p-5 sm:p-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-5 sm:gap-6">
+                    <!-- Left Content -->
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-8 h-8 rounded-lg bg-brand-dark text-white text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                                {{ $step['num'] }}
+                            </span>
+                            <div class="min-w-0">
+                                <h2 class="text-base sm:text-lg font-bold text-brand-dark leading-snug">
+                                    <span class="sr-only">Langkah {{ $step['num'] }}: </span>{{ $step['title'] }}
+                                </h2>
+                                <p class="mt-2 text-xs sm:text-sm text-brand-secondary leading-relaxed">
+                                    {{ $step['desc'] }}
+                                </p>
+                            </div>
                         </div>
-                        <div>
-                            <span class="text-xs font-bold text-brand-accent uppercase tracking-wider">Tahap Persiapan</span>
-                            <h2 class="text-lg sm:text-xl font-bold text-brand-dark">Kumpulkan File PDF yang Akan Digabungkan</h2>
-                        </div>
-                    </div>
-                    <p class="text-sm text-brand-secondary leading-relaxed mb-6">
-                        Pastikan seluruh dokumen PDF (misalnya <em>KTP.pdf</em>, <em>Ijazah.pdf</em>, dan <em>CV.pdf</em>) sudah tersimpan di satu folder yang mudah Anda temukan di penyimpanan HP atau folder <strong>Downloads</strong> di laptop Anda.
-                    </p>
 
-                    <!-- Placeholder Gambar / Ilustrasi -->
-                    <div class="rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 p-6 sm:p-8 text-center">
-                        <div class="w-12 h-12 rounded-full bg-slate-200 text-slate-500 mx-auto flex items-center justify-center mb-3">
-                            <i data-lucide="folder" class="w-6 h-6"></i>
-                        </div>
-                        <p class="text-xs font-semibold text-brand-dark">Ilustrasi: Menyimpan Berkas PDF Dalam Satu Folder Bersama</p>
-                        <p class="text-[11px] text-brand-muted mt-1">Beri nama file yang berurutan seperti '01_KTP.pdf', '02_Ijazah.pdf' agar susunannya tidak tertukar.</p>
-                    </div>
-                </div>
-
-                <!-- LANGKAH 2 -->
-                <div class="bg-white rounded-3xl border border-brand-border p-6 sm:p-8 shadow-sm">
-                    <div class="flex items-center space-x-4 mb-4">
-                        <div class="w-12 h-12 rounded-2xl bg-brand-dark text-white flex items-center justify-center text-lg font-black shrink-0">
-                            02
-                        </div>
-                        <div>
-                            <span class="text-xs font-bold text-brand-accent uppercase tracking-wider">Akses Alat Penggabung</span>
-                            <h2 class="text-lg sm:text-xl font-bold text-brand-dark">Buka Browser dan Masuk ke Layanan Penggabung Gratis</h2>
+                        <!-- Tip Box -->
+                        <div class="mt-4 md:ml-11 px-3.5 py-2.5 rounded-xl bg-brand-tipBg border border-brand-tipBorder text-brand-tipText text-xs font-medium leading-relaxed">
+                            {{ $step['tip'] }}
                         </div>
                     </div>
-                    <p class="text-sm text-brand-secondary leading-relaxed mb-6">
-                        Buka aplikasi Google Chrome di HP atau browser di laptop Anda, lalu ketik alamat situs penyedia merger PDF gratis yang aman (contoh: <strong>ilovepdf.com/merge_pdf</strong> atau <strong>smallpdf.com/merge-pdf</strong>). Anda tidak perlu mendaftar akun atau memasukkan email.
-                    </p>
 
-                    <!-- Placeholder Gambar / Ilustrasi -->
-                    <div class="rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 p-6 sm:p-8 text-center">
-                        <div class="w-12 h-12 rounded-full bg-slate-200 text-slate-500 mx-auto flex items-center justify-center mb-3">
-                            <i data-lucide="globe" class="w-6 h-6"></i>
+                    <!-- Right Visual Illustration Placeholder -->
+                    <figure class="w-full md:w-56 lg:w-64 h-36 sm:h-40 rounded-xl bg-brand-subtle border border-brand-border flex flex-col items-center justify-center p-4 text-center shrink-0">
+                        @if ($step['icon'] === 'doc')
+                        <svg class="w-6 h-6 text-brand-muted mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                        @elseif ($step['icon'] === 'export')
+                        <svg class="w-6 h-6 text-brand-muted mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="17 1 21 5 17 9"></polyline>
+                            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                            <polyline points="7 23 3 19 7 15"></polyline>
+                            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                        </svg>
+                        @elseif ($step['icon'] === 'folder')
+                        <svg class="w-6 h-6 text-brand-muted mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        @else
+                        <svg class="w-6 h-6 text-brand-muted mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        @endif
+                        <figcaption class="text-[11px] font-medium text-brand-secondary leading-snug">
+                            {{ $step['caption'] }}
+                        </figcaption>
+                    </figure>
+                </li>
+                @endforeach
+            </ol>
+
+            <!-- FEEDBACK CARD -->
+            <section class="mt-6 sm:mt-8 bg-brand-surface rounded-2xl border border-brand-border p-5 sm:p-6" aria-labelledby="heading-feedback">
+                <h2 id="heading-feedback" class="text-sm sm:text-base font-bold text-brand-dark">
+                    Apakah panduan ini berhasil menyelesaikan masalah Anda?
+                </h2>
+
+                <form id="feedback-form" class="mt-4 space-y-3" novalidate>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <button
+                                type="button"
+                                id="btn-helpful-yes"
+                                aria-pressed="false"
+                                class="flex-1 sm:flex-none min-h-[44px] px-4 py-2 rounded-xl bg-[#047857] hover:bg-[#065F46] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                            >
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>Ya, Sangat Membantu</span>
+                            </button>
+                            <button
+                                type="button"
+                                id="btn-helpful-no"
+                                aria-pressed="false"
+                                class="flex-1 sm:flex-none min-h-[44px] px-4 py-2 rounded-xl bg-[#B91C1C] hover:bg-[#991B1B] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                            >
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                                <span>Belum Berhasil</span>
+                            </button>
                         </div>
-                        <p class="text-xs font-semibold text-brand-dark">Ilustrasi: Halaman Tombol 'Pilih File PDF' di Browser</p>
-                        <p class="text-[11px] text-brand-muted mt-1">Klik tombol merah besar bertuliskan 'Select PDF files' untuk memilih file.</p>
-                    </div>
-                </div>
 
-                <!-- LANGKAH 3 -->
-                <div class="bg-white rounded-3xl border border-brand-border p-6 sm:p-8 shadow-sm">
-                    <div class="flex items-center space-x-4 mb-4">
-                        <div class="w-12 h-12 rounded-2xl bg-brand-dark text-white flex items-center justify-center text-lg font-black shrink-0">
-                            03
-                        </div>
-                        <div>
-                            <span class="text-xs font-bold text-brand-accent uppercase tracking-wider">Atur Urutan Halaman</span>
-                            <h2 class="text-lg sm:text-xl font-bold text-brand-dark">Pilih File & Geser Urutan Sesuai Kebutuhan</h2>
-                        </div>
-                    </div>
-                    <p class="text-sm text-brand-secondary leading-relaxed mb-6">
-                        Pilih sekaligus file-file PDF yang ingin digabungkan. Setelah file terunggah di layar, Anda bisa menekan dan menggeser thumbnail kartu untuk memastikan halaman cover berada paling depan, disusul isi dan lampiran.
-                    </p>
-
-                    <!-- Placeholder Gambar / Ilustrasi -->
-                    <div class="rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 p-6 sm:p-8 text-center">
-                        <div class="w-12 h-12 rounded-full bg-slate-200 text-slate-500 mx-auto flex items-center justify-center mb-3">
-                            <i data-lucide="move" class="w-6 h-6"></i>
-                        </div>
-                        <p class="text-xs font-semibold text-brand-dark">Ilustrasi: Menata Urutan Lembaran PDF dengan Fitur Drag-and-Drop</p>
-                        <p class="text-[11px] text-brand-muted mt-1">Anda juga dapat memutar orientasi halaman (rotate) jika ada scan ijazah yang posisinya miring.</p>
-                    </div>
-                </div>
-
-                <!-- LANGKAH 4 -->
-                <div class="bg-white rounded-3xl border border-brand-border p-6 sm:p-8 shadow-sm">
-                    <div class="flex items-center space-x-4 mb-4">
-                        <div class="w-12 h-12 rounded-2xl bg-brand-dark text-white flex items-center justify-center text-lg font-black shrink-0">
-                            04
-                        </div>
-                        <div>
-                            <span class="text-xs font-bold text-brand-accent uppercase tracking-wider">Selesai & Simpan</span>
-                            <h2 class="text-lg sm:text-xl font-bold text-brand-dark">Klik 'Gabungkan PDF' dan Download Hasil Dokumen Baru</h2>
-                        </div>
-                    </div>
-                    <p class="text-sm text-brand-secondary leading-relaxed mb-6">
-                        Tekan tombol <strong>"Gabungkan PDF" (Merge PDF)</strong> di pojok kanan bawah. Tunggu proses loading sekitar 3–5 detik, lalu tekan tombol <strong>"Download PDF Gabungan"</strong>. File hasil gabungan kini telah siap digunakan dan tersimpan di memori perangkat Anda.
-                    </p>
-
-                    <!-- Placeholder Gambar / Ilustrasi -->
-                    <div class="rounded-2xl border-2 border-dashed border-emerald-200 bg-emerald-50/50 p-6 sm:p-8 text-center">
-                        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center mb-3">
-                            <i data-lucide="download" class="w-6 h-6"></i>
-                        </div>
-                        <p class="text-xs font-semibold text-emerald-900">Ilustrasi: Tombol Unduh File PDF Gabungan yang Siap Dikirim</p>
-                        <p class="text-[11px] text-emerald-700 mt-1">Periksa kembali dokumen di aplikasi PDF Reader untuk memastikan teks tetap jelas dan terbaca tajam.</p>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- 2.3 KOTAK UMPAN BALIK (FEEDBACK WIDGET) -->
-            <div class="bg-white rounded-3xl border border-brand-border p-6 sm:p-8 shadow-sm mb-8 text-center">
-                <div class="max-w-xl mx-auto">
-                    <div class="w-10 h-10 rounded-full bg-slate-100 text-brand-dark mx-auto flex items-center justify-center mb-3">
-                        <i data-lucide="help-circle" class="w-5 h-5"></i>
-                    </div>
-                    <h2 class="text-lg sm:text-xl font-bold text-brand-dark mb-2">
-                        Apakah panduan ini berhasil menyelesaikan masalah Anda?
-                    </h2>
-                    <p class="text-xs sm:text-sm text-brand-secondary mb-6 leading-relaxed">
-                        Penilaian Anda sangat penting agar tim relawan kami dapat menyempurnakan kualitas panduan bagi masyarakat lain.
-                    </p>
-
-                    <div id="feedback-buttons" class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-4">
-                        <button type="button" onclick="submitFeedback('yes')" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl bg-brand-dark text-white font-bold text-xs sm:text-sm hover:bg-black transition shadow-sm">
-                            <i data-lucide="thumbs-up" class="w-4 h-4 mr-2 text-emerald-400"></i>
-                            <span>Ya, Sangat Membantu</span>
-                        </button>
-                        <button type="button" onclick="submitFeedback('no')" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white border border-brand-border text-brand-secondary font-bold text-xs sm:text-sm hover:bg-slate-50 transition">
-                            <i data-lucide="thumbs-down" class="w-4 h-4 mr-2 text-rose-400"></i>
-                            <span>Belum Berhasil</span>
-                        </button>
-                    </div>
-
-                    <!-- Kolom Komentar Singkat -->
-                    <div id="feedback-comment-box" class="pt-4 border-t border-slate-100 mt-4 text-left">
-                        <label for="feedback-comment" class="block text-xs font-semibold text-brand-secondary mb-1.5">
-                            Punya saran atau bagian langkah yang kurang jelas? (Opsional)
-                        </label>
-                        <div class="flex gap-2">
-                            <input type="text" id="feedback-comment" placeholder="Tuliskan masukan singkat Anda di sini..." class="flex-1 px-4 py-2 text-xs rounded-xl border border-brand-border focus:outline-none focus:ring-1 focus:ring-brand-dark bg-slate-50">
-                            <button type="button" onclick="sendComment()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-brand-dark text-xs font-semibold rounded-xl transition">
+                        <div class="flex-1 flex items-center gap-2 min-w-0">
+                            <label for="feedback-note" class="sr-only">Tuliskan saran singkat atau bagian yang belum jelas</label>
+                            <input
+                                type="text"
+                                id="feedback-note"
+                                placeholder="Tuliskan saran singkat atau bagian yang belum jelas..."
+                                class="w-full min-w-0 min-h-[44px] px-3.5 py-2 rounded-xl bg-brand-canvas border border-brand-border text-xs sm:text-sm text-brand-dark placeholder-brand-muted focus:border-brand-dark focus:outline-none"
+                            >
+                            <button
+                                type="submit"
+                                class="min-h-[44px] px-4 py-2 rounded-xl bg-brand-dark hover:bg-brand-darkHover text-white text-xs font-semibold shrink-0 transition-colors"
+                            >
                                 Kirim
                             </button>
                         </div>
-                        <div id="feedback-alert" class="hidden mt-3 text-xs text-emerald-600 font-semibold flex items-center">
-                            <i data-lucide="check" class="w-3.5 h-3.5 mr-1"></i>
-                            <span>Terima kasih! Umpan balik Anda telah dicatat untuk penyempurnaan panduan ini.</span>
-                        </div>
                     </div>
-                </div>
-            </div>
 
-            <!-- 2.4 BANTUAN LANJUTAN: TANYA RELAWAN DIGITAL -->
-            <div class="bg-gradient-to-r from-purple-50 via-white to-purple-50 rounded-3xl border border-purple-200 p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
-                <div class="flex items-center space-x-4">
-                    <div class="w-12 h-12 rounded-2xl bg-purple-100 text-brand-accent flex items-center justify-center shrink-0">
-                        <i data-lucide="headset" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-base sm:text-lg font-bold text-brand-dark">Masih kesulitan atau menemui pesan eror?</h2>
-                        <p class="text-xs sm:text-sm text-brand-secondary mt-0.5">
-                            Jangan khawatir! Ajukan kendala dan unggah screenshot Anda langsung ke Relawan Digital Klik Solusi tanpa dipungut biaya.
+                    <p id="feedback-status" class="hidden text-xs sm:text-sm font-medium text-brand-successText" role="status" aria-live="polite"></p>
+                    <p id="feedback-error" class="hidden text-xs sm:text-sm font-medium text-red-700" role="alert"></p>
+                </form>
+
+                <div class="mt-4 pt-3 border-t border-slate-100">
+                    <a href="/tanya-relawan" class="text-xs sm:text-sm font-semibold text-brand-dark hover:underline underline-offset-4 inline-flex items-center gap-1 py-1">
+                        <span>Masih Bingung? Tanya Relawan Digital</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- BOTTOM CTA BANNER -->
+            <section class="mt-6 sm:mt-8 pb-4" aria-labelledby="heading-cta-detail">
+                <div class="rounded-2xl bg-brand-banner border border-brand-border p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+                    <div class="max-w-xl">
+                        <h2 id="heading-cta-detail" class="text-base sm:text-lg font-extrabold text-brand-dark">
+                            Mengalami kendala berbeda pada laptop atau HP Anda?
+                        </h2>
+                        <p class="mt-1.5 text-xs sm:text-sm text-brand-secondary leading-relaxed">
+                            Konsultasikan langsung dengan relawan kami tanpa dipungut biaya apa pun.
                         </p>
                     </div>
+                    <a href="/tanya-relawan" class="min-h-[44px] px-6 py-3 rounded-xl bg-brand-dark hover:bg-brand-darkHover text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors shrink-0 w-full md:w-auto">
+                        <span>Tanya Relawan Sekarang</span>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
                 </div>
-
-                <a href="/tanya-relawan" class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center px-6 py-3 rounded-xl bg-brand-dark hover:bg-black text-white text-xs sm:text-sm font-bold transition shadow-sm">
-                    <i data-lucide="message-square" class="w-4 h-4 mr-2 text-purple-300"></i>
-                    <span>Tanya Relawan Sekarang</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
-                </a>
-            </div>
-
+            </section>
         </div>
     </main>
 
     <!-- FOOTER -->
-    <footer class="bg-white border-t border-brand-border py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between text-xs text-brand-secondary gap-4">
-            <div class="flex items-center space-x-2">
-                <span class="font-bold text-brand-dark">Klik Solusi</span>
-                <span>— Platform Panduan Teknologi Digital Sehari-hari.</span>
-            </div>
-            <div class="flex items-center space-x-6">
-                <a href="/katalog" class="hover:text-brand-dark">Katalog Panduan</a>
-                <a href="/tanya-relawan" class="hover:text-brand-dark">Tanya Relawan</a>
-                <a href="/tentang" class="hover:text-brand-dark">Tentang Kami</a>
-            </div>
-            <p class="text-brand-muted">
-                &copy; {{ date('Y') }} PT Solusi Digital Indonesia (Klik Solusi).
+    <footer class="bg-brand-surface border-t border-brand-border mt-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-brand-muted">
+            <p class="text-center sm:text-left">
+                &copy; 2026 PT Solusi Digital Indonesia (Klik Solusi). Seluruh hak cipta dilindungi undang-undang.
             </p>
+            <button type="button" id="portal-modal-trigger" class="min-h-[44px] sm:min-h-0 py-2 sm:py-0 font-semibold text-brand-secondary hover:text-brand-dark transition-colors inline-flex items-center gap-1">
+                <span>Portal Admin &amp; Relawan (Segera Hadir)</span>
+            </button>
         </div>
     </footer>
 
-    <!-- Interactive script -->
+    <!-- PORTAL MODAL -->
+    <div id="portal-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50" role="dialog" aria-modal="true" aria-labelledby="portal-modal-title">
+        <div class="bg-brand-surface rounded-2xl border border-brand-border max-w-md w-full p-6 shadow-lg">
+            <div class="flex items-start justify-between gap-4">
+                <h2 id="portal-modal-title" class="text-base font-bold text-brand-dark">Portal Admin &amp; Relawan</h2>
+                <button type="button" id="portal-modal-close" class="w-9 h-9 rounded-lg hover:bg-brand-subtle inline-flex items-center justify-center text-brand-secondary" aria-label="Tutup dialog">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <p class="mt-3 text-sm text-brand-secondary leading-relaxed">
+                Halaman masuk khusus relawan dan pengelola sedang disiapkan. Untuk mengajukan pertanyaan atau konsultasi kendala digital, gunakan halaman Tanya Relawan.
+            </p>
+            <div class="mt-5 flex flex-col-reverse sm:flex-row justify-end gap-2">
+                <button type="button" id="portal-modal-cancel" class="min-h-[44px] px-4 py-2 rounded-xl border border-brand-borderStrong text-sm font-semibold text-brand-dark hover:bg-brand-subtle transition-colors">Tutup</button>
+                <a href="/tanya-relawan" class="min-h-[44px] px-4 py-2 rounded-xl bg-brand-dark hover:bg-brand-darkHover text-white text-sm font-semibold inline-flex items-center justify-center transition-colors">Ke Tanya Relawan</a>
+            </div>
+        </div>
+    </div>
+
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            lucide.createIcons();
-        });
+        (function () {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuOpenIcon = document.getElementById('menu-icon-open');
+            const menuCloseIcon = document.getElementById('menu-icon-close');
 
-        function submitFeedback(val) {
-            const alert = document.getElementById('feedback-alert');
-            alert.classList.remove('hidden');
-            setTimeout(() => {
-                alert.classList.add('hidden');
-            }, 4000);
-        }
-
-        function sendComment() {
-            const commentInput = document.getElementById('feedback-comment');
-            if (commentInput.value.trim() !== '') {
-                const alert = document.getElementById('feedback-alert');
-                alert.classList.remove('hidden');
-                commentInput.value = '';
-                setTimeout(() => {
-                    alert.classList.add('hidden');
-                }, 4000);
+            function setMobileMenu(open) {
+                mobileMenuBtn.setAttribute('aria-expanded', String(open));
+                mobileMenuBtn.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+                mobileMenu.classList.toggle('hidden', !open);
+                menuOpenIcon.classList.toggle('hidden', open);
+                menuCloseIcon.classList.toggle('hidden', !open);
             }
-        }
+
+            mobileMenuBtn.addEventListener('click', function () {
+                setMobileMenu(mobileMenuBtn.getAttribute('aria-expanded') !== 'true');
+            });
+
+            // Feedback Interaction
+            const btnYes = document.getElementById('btn-helpful-yes');
+            const btnNo = document.getElementById('btn-helpful-no');
+            const feedbackForm = document.getElementById('feedback-form');
+            const feedbackNote = document.getElementById('feedback-note');
+            const feedbackStatus = document.getElementById('feedback-status');
+            const feedbackError = document.getElementById('feedback-error');
+            let selectedVote = '';
+
+            function selectVote(vote) {
+                selectedVote = vote;
+                btnYes.setAttribute('aria-pressed', String(vote === 'yes'));
+                btnNo.setAttribute('aria-pressed', String(vote === 'no'));
+                btnYes.classList.toggle('ring-2', vote === 'yes');
+                btnYes.classList.toggle('ring-offset-2', vote === 'yes');
+                btnYes.classList.toggle('ring-[#047857]', vote === 'yes');
+                btnNo.classList.toggle('ring-2', vote === 'no');
+                btnNo.classList.toggle('ring-offset-2', vote === 'no');
+                btnNo.classList.toggle('ring-[#B91C1C]', vote === 'no');
+
+                feedbackError.classList.add('hidden');
+                feedbackStatus.classList.remove('hidden');
+                feedbackStatus.textContent = vote === 'yes'
+                    ? 'Terima kasih! Senang panduan ini membantu Anda.'
+                    : 'Terima kasih atas masukannya. Anda dapat menuliskan bagian yang belum jelas di kolom saran atau langsung bertanya ke relawan.';
+            }
+
+            btnYes.addEventListener('click', function () { selectVote('yes'); });
+            btnNo.addEventListener('click', function () { selectVote('no'); });
+
+            feedbackForm.addEventListener('submit', function (event) {
+                event.preventDefault();
+                const note = feedbackNote.value.trim();
+                if (!selectedVote && !note) {
+                    feedbackStatus.classList.add('hidden');
+                    feedbackError.classList.remove('hidden');
+                    feedbackError.textContent = 'Pilih salah satu penilaian (Membantu / Belum Berhasil) atau tuliskan saran Anda.';
+                    return;
+                }
+                feedbackError.classList.add('hidden');
+                feedbackStatus.classList.remove('hidden');
+                feedbackStatus.textContent = 'Masukan Anda telah dicatat. Terima kasih telah membantu meningkatkan kualitas panduan Klik Solusi.';
+                feedbackNote.value = '';
+            });
+
+            // Portal Modal
+            const portalTrigger = document.getElementById('portal-modal-trigger');
+            const portalModal = document.getElementById('portal-modal');
+            const portalClose = document.getElementById('portal-modal-close');
+            const portalCancel = document.getElementById('portal-modal-cancel');
+
+            function openPortalModal() {
+                portalModal.classList.remove('hidden');
+                portalClose.focus();
+            }
+
+            function closePortalModal() {
+                portalModal.classList.add('hidden');
+                portalTrigger.focus();
+            }
+
+            portalTrigger.addEventListener('click', openPortalModal);
+            portalClose.addEventListener('click', closePortalModal);
+            portalCancel.addEventListener('click', closePortalModal);
+            portalModal.addEventListener('click', function (event) {
+                if (event.target === portalModal) closePortalModal();
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    if (!portalModal.classList.contains('hidden')) closePortalModal();
+                    if (mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
+                        setMobileMenu(false);
+                        mobileMenuBtn.focus();
+                    }
+                }
+            });
+        })();
     </script>
 </body>
 </html>
