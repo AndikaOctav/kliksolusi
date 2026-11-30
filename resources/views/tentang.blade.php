@@ -1,408 +1,330 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tentang Klik Solusi - Pusat Panduan Digital Mandiri</title>
-    <!-- Google Fonts: Plus Jakarta Sans -->
+    <title>Tentang KlikSolusi - Pusat Panduan Digital Terbuka</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS CDN -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
                     },
                     colors: {
                         brand: {
                             dark: '#1E1E2D',
-                            accent: '#6C5CE7',
+                            darkHover: '#11111B',
                             canvas: '#F8F9FA',
                             surface: '#FFFFFF',
+                            subtle: '#F1F5F9',
                             border: '#E2E8F0',
-                            borderDark: '#CBD5E1',
-                            muted: '#8F92A1',
+                            borderStrong: '#CBD5E1',
+                            text: '#1E1E2D',
                             secondary: '#475569',
-                            success: '#00B894'
+                            muted: '#64748B',
                         }
                     }
                 }
             }
         }
     </script>
-    <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background-color: #F8F9FA;
+            color: #1E1E2D;
+        }
+        a[href], button:not(:disabled), summary { cursor: pointer; }
+        button:disabled { cursor: not-allowed; }
+        :focus-visible { outline: 2px solid #1E1E2D; outline-offset: 2px; }
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] .faq-chevron { transform: rotate(180deg); }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
 </head>
-<body class="bg-brand-canvas text-brand-dark font-sans antialiased min-h-screen flex flex-col justify-between">
+<body class="min-h-screen flex flex-col antialiased bg-brand-canvas text-brand-text overflow-x-hidden">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:bg-brand-dark focus:text-white focus:rounded-lg focus:text-sm focus:font-semibold">
+        Langsung ke konten utama
+    </a>
 
-    <!-- 1. NAVBAR -->
-    <header class="bg-white border-b border-brand-border sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between">
-            <!-- Brand Logo -->
-            <div class="flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-lg bg-brand-dark flex items-center justify-center text-white">
-                    <i data-lucide="zap" class="w-5 h-5"></i>
-                </div>
-                <a href="/" class="text-xl font-bold tracking-tight text-brand-dark">
-                    Klik Solusi<span class="text-brand-accent">.id</span>
+    <!-- NAVBAR -->
+    <header class="bg-brand-surface border-b border-brand-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-3 shrink-0 rounded-lg py-1">
+                <span class="w-9 h-9 rounded-xl bg-brand-dark flex items-center justify-center text-white" aria-hidden="true">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                </span>
+                <span class="text-lg sm:text-xl font-bold tracking-tight text-brand-dark">Klik Solusi</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm" aria-label="Navigasi utama">
+                <a href="/" class="py-2 font-medium text-brand-secondary hover:text-brand-dark transition-colors">Beranda</a>
+                <a href="/katalog" class="py-2 font-medium text-brand-secondary hover:text-brand-dark transition-colors">Katalog Panduan</a>
+                <a href="/tanya-relawan" class="py-2 font-medium text-brand-secondary hover:text-brand-dark transition-colors">Tanya Relawan</a>
+                <a href="/tentang" aria-current="page" class="relative py-2 font-bold text-brand-dark">
+                    Tentang KlikSolusi
+                    <span class="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-brand-dark rounded-full" aria-hidden="true"></span>
                 </a>
-            </div>
-
-            <!-- Nav Links -->
-            <nav class="hidden md:flex items-center space-x-8 text-[13.5px]">
-                <a href="/" class="text-brand-secondary hover:text-brand-dark font-medium transition">Beranda</a>
-                <a href="/katalog" class="text-brand-secondary hover:text-brand-dark font-medium transition">Katalog Panduan</a>
-                <a href="/tanya-relawan" class="text-brand-secondary hover:text-brand-dark font-medium transition">Tanya Relawan</a>
-                <a href="/tentang" class="text-brand-dark font-bold border-b-2 border-brand-dark pb-1">Tentang Kami</a>
-                <a href="/tanya-relawan#lacak" class="text-brand-secondary hover:text-brand-dark font-medium transition">Lacak Tiket</a>
             </nav>
 
-            <!-- Action CTA -->
-            <div class="flex items-center space-x-3">
-                <a href="/tanya-relawan" class="inline-flex items-center px-4 py-2 text-xs font-semibold rounded-lg text-white bg-brand-dark hover:bg-black transition shadow-sm">
-                    <span>Tanya Relawan</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 ml-1.5"></i>
-                </a>
-            </div>
+            <button
+                type="button"
+                id="mobile-menu-btn"
+                class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-brand-border bg-brand-surface text-brand-dark hover:bg-brand-subtle transition-colors"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+                aria-label="Buka menu navigasi"
+            >
+                <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
         </div>
+
+        <nav id="mobile-menu" class="hidden md:hidden border-t border-brand-border bg-brand-surface px-4 py-3 space-y-1" aria-label="Navigasi seluler">
+            <a href="/" class="flex items-center min-h-[44px] px-3 rounded-lg text-brand-secondary hover:bg-brand-subtle hover:text-brand-dark font-medium text-sm">Beranda</a>
+            <a href="/katalog" class="flex items-center min-h-[44px] px-3 rounded-lg text-brand-secondary hover:bg-brand-subtle hover:text-brand-dark font-medium text-sm">Katalog Panduan</a>
+            <a href="/tanya-relawan" class="flex items-center min-h-[44px] px-3 rounded-lg text-brand-secondary hover:bg-brand-subtle hover:text-brand-dark font-medium text-sm">Tanya Relawan</a>
+            <a href="/tentang" aria-current="page" class="flex items-center min-h-[44px] px-3 rounded-lg bg-brand-subtle text-brand-dark font-bold text-sm">Tentang KlikSolusi</a>
+        </nav>
     </header>
 
-    <!-- MAIN CONTENT -->
-    <main class="flex-1 pb-20">
+    <main id="main-content" class="flex-1 py-6 sm:py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- BREADCRUMB -->
+            <nav aria-label="Breadcrumb" class="text-xs text-brand-muted mb-3">
+                <ol class="flex items-center gap-1.5 flex-wrap">
+                    <li><a href="/" class="hover:text-brand-dark hover:underline underline-offset-4">Beranda</a></li>
+                    <li aria-hidden="true">/</li>
+                    <li class="text-brand-secondary font-medium" aria-current="page">Tentang KlikSolusi</li>
+                </ol>
+            </nav>
 
-        <!-- HERO SECTION: PROFIL SINGKAT -->
-        <section class="bg-white border-b border-brand-border pt-12 pb-16">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-                <!-- Breadcrumb -->
-                <nav class="text-xs text-brand-muted font-medium mb-4 flex items-center justify-center space-x-2">
-                    <a href="/" class="hover:text-brand-dark">Beranda</a>
-                    <span>/</span>
-                    <span class="text-brand-secondary font-semibold">Tentang Klik Solusi</span>
-                </nav>
-
-                <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-purple-50 text-brand-accent border border-purple-100 mb-4">
-                    <i data-lucide="info" class="w-3.5 h-3.5 mr-1.5"></i>
-                    Pusat Literasi & Panduan Teknologi Terbuka
-                </div>
-
-                <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-brand-dark mb-5 leading-tight">
-                    Mewujudkan Kemandirian Digital untuk Seluruh Lapisan Masyarakat
+            <!-- HERO INTRO -->
+            <section class="max-w-4xl">
+                <h1 class="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight text-brand-dark leading-snug">
+                    Membantu Setiap Warga Berdaya &amp; Mandiri di Era Digital
                 </h1>
-
-                <p class="text-base sm:text-lg text-brand-secondary max-w-3xl mx-auto leading-relaxed mb-8">
-                    <strong class="text-brand-dark font-semibold">Klik Solusi</strong> adalah platform informasi berbasis web yang dirancang khusus untuk memandu masyarakat menyelesaikan kendala teknologi digital sehari-hari. Mulai dari pelajar, pekerja, masyarakat umum, hingga kaum lansia — semua panduan tersaji secara mandiri, gratis, praktis, dan berstruktur langkah demi langkah.
+                <p class="mt-3 text-sm sm:text-base text-brand-secondary leading-relaxed">
+                    Perkembangan teknologi telah menyentuh seluruh aspek kehidupan masyarakat, mulai dari komunikasi, pendidikan, hingga layanan publik. KlikSolusi hadir sebagai pusat literasi dan panduan digital terbuka yang gratis, praktis, bergambar, serta didukung komunitas relawan digital untuk meningkatkan kemandirian teknologi masyarakat Indonesia.
                 </p>
+            </section>
 
-                <!-- 3 Pilar Nilai -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 text-left">
-                    <div class="p-6 rounded-xl bg-brand-canvas border border-brand-border">
-                        <div class="w-10 h-10 rounded-lg bg-emerald-50 text-brand-success flex items-center justify-center mb-4">
-                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-                        </div>
-                        <h2 class="text-base font-bold text-brand-dark mb-2">100% Gratis & Terbuka</h2>
-                        <p class="text-xs sm:text-sm text-brand-secondary leading-relaxed">
-                            Akses seluruh tutorial dan ajukan pertanyaan tanpa biaya sepeser pun. Tanpa kewajiban mendaftar akun atau login.
-                        </p>
-                    </div>
-
-                    <div class="p-6 rounded-xl bg-brand-canvas border border-brand-border">
-                        <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
-                            <i data-lucide="layers" class="w-5 h-5"></i>
-                        </div>
-                        <h2 class="text-base font-bold text-brand-dark mb-2">Bahasa Sederhana & Visual</h2>
-                        <p class="text-xs sm:text-sm text-brand-secondary leading-relaxed">
-                            Bebas istilah teknis rumit. Setiap tahap dilengkapi ilustrasi visual nyata sehingga mudah dipahami oleh siapa saja.
-                        </p>
-                    </div>
-
-                    <div class="p-6 rounded-xl bg-brand-canvas border border-brand-border">
-                        <div class="w-10 h-10 rounded-lg bg-purple-50 text-brand-accent flex items-center justify-center mb-4">
-                            <i data-lucide="users" class="w-5 h-5"></i>
-                        </div>
-                        <h2 class="text-base font-bold text-brand-dark mb-2">Dukungan Relawan Nyata</h2>
-                        <p class="text-xs sm:text-sm text-brand-secondary leading-relaxed">
-                            Buntu mengikuti tutorial? Relawan digital berdedikasi siap membantu memeriksa kendala Anda langsung melalui tiket online.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 2: CARA MENGGUNAKAN KLIK SOLUSI (4 LANGKAH VISUAL) -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-xs font-bold text-brand-accent tracking-wider uppercase">Alur Penggunaan</span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-brand-dark mt-1">4 Langkah Mudah Menyelesaikan Masalah</h2>
-                <p class="text-sm text-brand-secondary mt-2">Tanpa alur berbelit, Anda dapat langsung menemukan penyelesaian kendala dalam hitungan menit.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Langkah 1 -->
-                <div class="bg-white p-6 rounded-2xl border border-brand-border shadow-sm flex flex-col justify-between relative group hover:border-brand-dark transition">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-2xl font-black text-brand-muted group-hover:text-brand-dark transition">01</span>
-                            <div class="w-10 h-10 rounded-xl bg-slate-100 text-brand-dark flex items-center justify-center">
-                                <i data-lucide="search" class="w-5 h-5"></i>
-                            </div>
-                        </div>
-                        <h3 class="text-base font-bold text-brand-dark mb-2">Ketik atau Pilih Masalah</h3>
-                        <p class="text-xs text-brand-secondary leading-relaxed">
-                            Gunakan kolom pencarian di halaman utama atau telusuri topik berdasarkan kategori: Dokumen, HP & Android, Penyimpanan, atau Layanan Publik.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-brand-dark">
-                        <span>Telusuri topik</span>
-                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 ml-1"></i>
-                    </div>
-                </div>
-
-                <!-- Langkah 2 -->
-                <div class="bg-white p-6 rounded-2xl border border-brand-border shadow-sm flex flex-col justify-between relative group hover:border-brand-dark transition">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-2xl font-black text-brand-muted group-hover:text-brand-dark transition">02</span>
-                            <div class="w-10 h-10 rounded-xl bg-slate-100 text-brand-dark flex items-center justify-center">
-                                <i data-lucide="image" class="w-5 h-5"></i>
-                            </div>
-                        </div>
-                        <h3 class="text-base font-bold text-brand-dark mb-2">Ikuti Panduan Bergambar</h3>
-                        <p class="text-xs text-brand-secondary leading-relaxed">
-                            Buka tutorial langkah demi langkah. Setiap instruksi dilengkapi tangkapan layar beranotasi agar Anda tidak salah menekan tombol.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-brand-dark">
-                        <span>Langkah demi langkah</span>
-                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 ml-1"></i>
-                    </div>
-                </div>
-
-                <!-- Langkah 3 -->
-                <div class="bg-white p-6 rounded-2xl border border-brand-border shadow-sm flex flex-col justify-between relative group hover:border-brand-dark transition">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-2xl font-black text-brand-muted group-hover:text-brand-dark transition">03</span>
-                            <div class="w-10 h-10 rounded-xl bg-slate-100 text-brand-dark flex items-center justify-center">
-                                <i data-lucide="star" class="w-5 h-5"></i>
-                            </div>
-                        </div>
-                        <h3 class="text-base font-bold text-brand-dark mb-2">Beri Penilaian</h3>
-                        <p class="text-xs text-brand-secondary leading-relaxed">
-                            Beri tahu kami apakah panduan tersebut berhasil membantu Anda. Umpan balik Anda membantu kami memperbarui panduan yang sudah usang.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-brand-dark">
-                        <span>Feedback instan</span>
-                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 ml-1"></i>
-                    </div>
-                </div>
-
-                <!-- Langkah 4 -->
-                <div class="bg-white p-6 rounded-2xl border border-purple-200 bg-gradient-to-b from-white to-purple-50/30 shadow-sm flex flex-col justify-between relative group hover:border-brand-accent transition">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-2xl font-black text-brand-accent">04</span>
-                            <div class="w-10 h-10 rounded-xl bg-purple-100 text-brand-accent flex items-center justify-center">
-                                <i data-lucide="message-square" class="w-5 h-5"></i>
-                            </div>
-                        </div>
-                        <h3 class="text-base font-bold text-brand-dark mb-2">Tanya Relawan Jika Bingung</h3>
-                        <p class="text-xs text-brand-secondary leading-relaxed">
-                            Jika kendala Anda belum teratasi, kirim pertanyaan dan screenshot ke Relawan Digital. Simpan nomor tiket untuk mengecek solusinya.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-purple-100 flex items-center text-xs font-semibold text-brand-accent">
-                        <span>Bantuan sukarelawan</span>
-                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 ml-1"></i>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 3: TENTANG RELAWAN DIGITAL -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div class="bg-white rounded-3xl border border-brand-border p-8 sm:p-12 shadow-sm">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <div class="lg:col-span-7">
-                        <span class="text-xs font-bold text-emerald-600 tracking-wider uppercase flex items-center">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse"></span>
-                            Inisiatif Solidaritas Digital
+            <!-- 6 LANGKAH ALUR PENGGUNAAN -->
+            <section class="mt-8 sm:mt-10" aria-labelledby="heading-alur">
+                <h2 id="heading-alur" class="text-base sm:text-lg font-bold text-brand-dark mb-4">
+                    6 Langkah Alur Penggunaan Platform KlikSolusi
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5">
+                    <div class="bg-brand-surface rounded-2xl border border-brand-border p-4">
+                        <span class="w-8 h-8 rounded-lg bg-brand-subtle text-brand-dark inline-flex items-center justify-center mb-3" aria-hidden="true">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
                         </span>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-brand-dark mt-2 mb-4 leading-snug">
-                            Siapakah Relawan Digital Klik Solusi?
-                        </h2>
-                        <p class="text-sm text-brand-secondary leading-relaxed mb-4">
-                            Relawan Digital Klik Solusi adalah komunitas pegiat teknologi, mahasiswa informatika, profesional IT, dan sukarelawan literasi digital dari seluruh Indonesia yang mendedikasikan waktu mereka untuk membantu sesama.
+                        <h3 class="text-sm font-bold text-brand-dark">1. Buka Web</h3>
+                        <p class="mt-1 text-xs text-brand-muted leading-relaxed">Akses situs tanpa perlu login akun.</p>
+                    </div>
+
+                    <div class="bg-brand-surface rounded-2xl border border-brand-border p-4">
+                        <span class="w-8 h-8 rounded-lg bg-brand-subtle text-brand-dark inline-flex items-center justify-center mb-3" aria-hidden="true">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        </span>
+                        <h3 class="text-sm font-bold text-brand-dark">2. Pilih / Cari</h3>
+                        <p class="mt-1 text-xs text-brand-muted leading-relaxed">Ketik kata kunci atau pilih kategori.</p>
+                    </div>
+
+                    <div class="bg-brand-surface rounded-2xl border border-brand-border p-4">
+                        <span class="w-8 h-8 rounded-lg bg-brand-subtle text-brand-dark inline-flex items-center justify-center mb-3" aria-hidden="true">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                        </span>
+                        <h3 class="text-sm font-bold text-brand-dark">3. Lihat Panduan</h3>
+                        <p class="mt-1 text-xs text-brand-muted leading-relaxed">Buka tutorial sesuai kebutuhan.</p>
+                    </div>
+
+                    <div class="bg-brand-surface rounded-2xl border border-brand-border p-4">
+                        <span class="w-8 h-8 rounded-lg bg-brand-subtle text-brand-dark inline-flex items-center justify-center mb-3" aria-hidden="true">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                        </span>
+                        <h3 class="text-sm font-bold text-brand-dark">4. Ikuti Visual</h3>
+                        <p class="mt-1 text-xs text-brand-muted leading-relaxed">Panduan bergambar langkah demi langkah.</p>
+                    </div>
+
+                    <div class="bg-brand-surface rounded-2xl border border-brand-border p-4">
+                        <span class="w-8 h-8 rounded-lg bg-brand-subtle text-brand-dark inline-flex items-center justify-center mb-3" aria-hidden="true">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </span>
+                        <h3 class="text-sm font-bold text-brand-dark">5. Beri Penilaian</h3>
+                        <p class="mt-1 text-xs text-brand-muted leading-relaxed">Beri feedback apakah panduan berhasil.</p>
+                    </div>
+
+                    <div class="bg-brand-surface rounded-2xl border border-brand-border p-4">
+                        <span class="w-8 h-8 rounded-lg bg-brand-subtle text-brand-dark inline-flex items-center justify-center mb-3" aria-hidden="true">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </span>
+                        <h3 class="text-sm font-bold text-brand-dark">6. Tanya Relawan</h3>
+                        <p class="mt-1 text-xs text-brand-muted leading-relaxed">Konsultasi gratis jika masih kesulitan.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4 TARGET PENGGUNA UTAMA -->
+            <section class="mt-8 sm:mt-10" aria-labelledby="heading-target">
+                <h2 id="heading-target" class="text-base sm:text-lg font-bold text-brand-dark mb-4">
+                    4 Target Pengguna Utama
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-brand-surface rounded-2xl border border-brand-border p-5">
+                        <h3 class="text-sm font-bold text-brand-dark">Masyarakat Pemula Digital</h3>
+                        <p class="mt-1.5 text-xs sm:text-[13px] text-brand-secondary leading-relaxed">
+                            Ibu rumah tangga, pedagang kecil, dan warga yang baru menggunakan ponsel pintar untuk aktivitas sehari-hari.
                         </p>
-                        <p class="text-sm text-brand-secondary leading-relaxed mb-6">
-                            Kami percaya bahwa di era transformasi digital, tidak boleh ada warga yang tertinggal hanya karena merasa bingung atau takut salah memencet menu aplikasi. Setiap pertanyaan dijawab secara personal, santun, dan tanpa menghakimi tingkat pemahaman teknis pengguna.
+                    </div>
+
+                    <div class="bg-brand-surface rounded-2xl border border-brand-border p-5">
+                        <h3 class="text-sm font-bold text-brand-dark">Pelajar &amp; Mahasiswa</h3>
+                        <p class="mt-1.5 text-xs sm:text-[13px] text-brand-secondary leading-relaxed">
+                            Membutuhkan solusi tugas sekolah: konversi PDF, format dokumen, Google Drive, dan formulir pendaftaran.
                         </p>
-
-                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-brand-border">
-                            <div>
-                                <span class="text-2xl font-bold text-brand-dark block">100%</span>
-                                <span class="text-xs text-brand-secondary">Pelayanan Sukarela</span>
-                            </div>
-                            <div>
-                                <span class="text-2xl font-bold text-brand-dark block">&lt; 3 Jam</span>
-                                <span class="text-xs text-brand-secondary">Rata-rata Respon</span>
-                            </div>
-                            <div>
-                                <span class="text-2xl font-bold text-brand-dark block">Aman</span>
-                                <span class="text-xs text-brand-secondary">Privasi Terjaga</span>
-                            </div>
-                        </div>
                     </div>
 
-                    <!-- Callout Card Kanan -->
-                    <div class="lg:col-span-5 bg-brand-canvas p-6 rounded-2xl border border-brand-border">
-                        <div class="w-12 h-12 rounded-xl bg-brand-dark text-white flex items-center justify-center mb-4">
-                            <i data-lucide="shield-check" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="text-base font-bold text-brand-dark mb-2">Prinsip Keamanan Relawan</h3>
-                        <ul class="text-xs text-brand-secondary space-y-3">
-                            <li class="flex items-start">
-                                <i data-lucide="check" class="w-4 h-4 text-emerald-500 mr-2 shrink-0 mt-0.5"></i>
-                                <span>Relawan <strong>tidak pernah</strong> meminta kata sandi (password), kode OTP, atau data perbankan Anda.</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i data-lucide="check" class="w-4 h-4 text-emerald-500 mr-2 shrink-0 mt-0.5"></i>
-                                <span>Tangkapan layar yang Anda kirim hanya dipakai untuk mendiagnosis masalah teknis.</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i data-lucide="check" class="w-4 h-4 text-emerald-500 mr-2 shrink-0 mt-0.5"></i>
-                                <span>Seluruh jawaban dapat diakses kembali kapan saja lewat nomor tiket unik tanpa perlu membuat akun.</span>
-                            </li>
-                        </ul>
+                    <div class="bg-brand-surface rounded-2xl border border-brand-border p-5">
+                        <h3 class="text-sm font-bold text-brand-dark">Pekerja &amp; Karyawan</h3>
+                        <p class="mt-1.5 text-xs sm:text-[13px] text-brand-secondary leading-relaxed">
+                            Menyelesaikan kendala administrasi: kirim file email besar, kompres berkas lamaran, dan layanan online.
+                        </p>
+                    </div>
 
-                        <div class="mt-6 pt-4 border-t border-brand-border">
-                            <a href="/tanya-relawan" class="w-full inline-flex justify-center items-center px-4 py-2.5 text-xs font-semibold rounded-xl text-white bg-brand-dark hover:bg-black transition">
-                                <i data-lucide="message-circle" class="w-4 h-4 mr-2"></i>
-                                Ajukan Pertanyaan ke Relawan
-                            </a>
-                        </div>
+                    <div class="bg-brand-surface rounded-2xl border border-brand-border p-5">
+                        <h3 class="text-sm font-bold text-brand-dark">Orang Dewasa &amp; Lansia</h3>
+                        <p class="mt-1.5 text-xs sm:text-[13px] text-brand-secondary leading-relaxed">
+                            Panduan dengan instruksi santun, gambar jelas, serta bebas dari istilah teknologi yang membingungkan.
+                        </p>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- SECTION 4: FAQ (ACCORDION INTERAKTIF) -->
-        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-            <div class="text-center mb-12">
-                <span class="text-xs font-bold text-brand-accent tracking-wider uppercase">Tanya Jawab</span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-brand-dark mt-1">Pertanyaan yang Sering Diajukan (FAQ)</h2>
-                <p class="text-sm text-brand-secondary mt-2">Segala hal yang perlu Anda ketahui tentang penggunaan Klik Solusi.</p>
-            </div>
+            <!-- FAQ -->
+            <section class="mt-8 sm:mt-10 pb-4" aria-labelledby="heading-faq">
+                <h2 id="heading-faq" class="text-base sm:text-lg font-bold text-brand-dark mb-4">
+                    Pertanyaan yang Sering Diajukan (FAQ)
+                </h2>
+                <div class="space-y-3">
+                    <details class="bg-brand-surface rounded-2xl border border-brand-border p-5" open>
+                        <summary class="flex items-center justify-between gap-4 text-sm font-bold text-brand-dark">
+                            <span>Apakah seluruh layanan di KlikSolusi benar-benar gratis?</span>
+                            <svg class="faq-chevron w-4 h-4 text-brand-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <p class="mt-2.5 text-xs sm:text-sm text-brand-secondary leading-relaxed">
+                            Ya, 100% gratis untuk seluruh katalog tutorial, pencarian solusi, hingga sesi tanya jawab bersama relawan.
+                        </p>
+                    </details>
 
-            <!-- Accordion Items -->
-            <div class="space-y-4" id="faq-accordion">
+                    <details class="bg-brand-surface rounded-2xl border border-brand-border p-5">
+                        <summary class="flex items-center justify-between gap-4 text-sm font-bold text-brand-dark">
+                            <span>Apakah saya harus mendaftar akun atau login terlebih dahulu?</span>
+                            <svg class="faq-chevron w-4 h-4 text-brand-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <p class="mt-2.5 text-xs sm:text-sm text-brand-secondary leading-relaxed">
+                            Sama sekali tidak perlu. Anda dapat langsung membaca panduan atau bertanya dan mendapatkan kode tiket unik.
+                        </p>
+                    </details>
 
-                <!-- FAQ 1 -->
-                <div class="bg-white rounded-2xl border border-brand-border overflow-hidden transition-all shadow-sm">
-                    <button type="button" class="faq-toggle w-full p-6 text-left flex items-center justify-between font-bold text-brand-dark text-sm sm:text-base focus:outline-none">
-                        <span>Apakah seluruh layanan di Klik Solusi benar-benar gratis?</span>
-                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand-secondary transition-transform duration-200"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-6 text-xs sm:text-sm text-brand-secondary leading-relaxed border-t border-slate-50 pt-3">
-                        Ya, 100% gratis. Seluruh katalog tutorial, pencarian solusi, hingga sesi tanya jawab dengan Relawan Digital dapat diakses tanpa biaya apa pun. Misi kami adalah meningkatkan kecakapan dan literasi digital seluruh lapisan masyarakat Indonesia.
-                    </div>
+                    <details class="bg-brand-surface rounded-2xl border border-brand-border p-5">
+                        <summary class="flex items-center justify-between gap-4 text-sm font-bold text-brand-dark">
+                            <span>Kapan pertanyaan saya ditangani oleh Relawan Digital?</span>
+                            <svg class="faq-chevron w-4 h-4 text-brand-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <p class="mt-2.5 text-xs sm:text-sm text-brand-secondary leading-relaxed">
+                            Pertanyaan ditangani oleh tim relawan sesuai urutan antrean pada jam operasional harian (08.00 - 21.00 WIB).
+                        </p>
+                    </details>
+
+                    <details class="bg-brand-surface rounded-2xl border border-brand-border p-5">
+                        <summary class="flex items-center justify-between gap-4 text-sm font-bold text-brand-dark">
+                            <span>Apakah data dan screenshot kendala saya aman?</span>
+                            <svg class="faq-chevron w-4 h-4 text-brand-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <p class="mt-2.5 text-xs sm:text-sm text-brand-secondary leading-relaxed">
+                            Data hanya dipakai untuk membantu diagnosis kendala teknis Anda dan tidak dibagikan ke pihak lain. Hindari mengunggah foto PIN, OTP, atau data rekening.
+                        </p>
+                    </details>
+
+                    <details class="bg-brand-surface rounded-2xl border border-brand-border p-5">
+                        <summary class="flex items-center justify-between gap-4 text-sm font-bold text-brand-dark">
+                            <span>Bagaimana cara masuk ke Portal Admin &amp; Relawan KlikSolusi?</span>
+                            <svg class="faq-chevron w-4 h-4 text-brand-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <p class="mt-2.5 text-xs sm:text-sm text-brand-secondary leading-relaxed">
+                            Relawan terdaftar dapat masuk melalui halaman <a href="/portal-login" class="font-semibold text-brand-dark underline underline-offset-4">Portal Admin &amp; Relawan</a> di bagian bawah website.
+                        </p>
+                    </details>
                 </div>
-
-                <!-- FAQ 2 -->
-                <div class="bg-white rounded-2xl border border-brand-border overflow-hidden transition-all shadow-sm">
-                    <button type="button" class="faq-toggle w-full p-6 text-left flex items-center justify-between font-bold text-brand-dark text-sm sm:text-base focus:outline-none">
-                        <span>Apakah saya harus mendaftar akun atau login terlebih dahulu?</span>
-                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand-secondary transition-transform duration-200"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-6 text-xs sm:text-sm text-brand-secondary leading-relaxed border-t border-slate-50 pt-3">
-                        Sama sekali tidak perlu. Siapa saja dapat langsung membaca panduan atau mengajukan pertanyaan ke Relawan. Saat mengirim pertanyaan, sistem akan otomatis menghasilkan <strong>Kode Tiket Unik</strong> (contoh: KS-8492) yang dapat Anda simpan untuk mengecek balasan relawan kapan saja.
-                    </div>
-                </div>
-
-                <!-- FAQ 3 -->
-                <div class="bg-white rounded-2xl border border-brand-border overflow-hidden transition-all shadow-sm">
-                    <button type="button" class="faq-toggle w-full p-6 text-left flex items-center justify-between font-bold text-brand-dark text-sm sm:text-base focus:outline-none">
-                        <span>Berapa lama pertanyaan saya akan dijawab oleh relawan?</span>
-                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand-secondary transition-transform duration-200"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-6 text-xs sm:text-sm text-brand-secondary leading-relaxed border-t border-slate-50 pt-3">
-                        Pertanyaan umumnya dijawab dalam waktu 30 menit hingga maksimal 3 jam pada jam operasional (08.00 – 21.00 WIB). Jika Anda mencantumkan nomor WhatsApp atau email (opsional), notifikasi balasan akan langsung dikirimkan ke kontak Anda begitu solusi selesai ditulis relawan.
-                    </div>
-                </div>
-
-                <!-- FAQ 4 -->
-                <div class="bg-white rounded-2xl border border-brand-border overflow-hidden transition-all shadow-sm">
-                    <button type="button" class="faq-toggle w-full p-6 text-left flex items-center justify-between font-bold text-brand-dark text-sm sm:text-base focus:outline-none">
-                        <span>Apakah data dan screenshot kendala saya aman?</span>
-                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand-secondary transition-transform duration-200"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-6 text-xs sm:text-sm text-brand-secondary leading-relaxed border-t border-slate-50 pt-3">
-                        Sangat aman. Data pertanyaan dan screenshot hanya digunakan untuk keperluan analisis penyelesaian kendala teknis Anda. Kami menyarankan untuk tidak mengunggah screenshot yang memuat informasi sensitif seperti nomor rekening, PIN, atau kata sandi pribadi.
-                    </div>
-                </div>
-
-                <!-- FAQ 5 -->
-                <div class="bg-white rounded-2xl border border-brand-border overflow-hidden transition-all shadow-sm">
-                    <button type="button" class="faq-toggle w-full p-6 text-left flex items-center justify-between font-bold text-brand-dark text-sm sm:text-base focus:outline-none">
-                        <span>Bagaimana jika panduan yang ada tidak berhasil menyelesaikan masalah saya?</span>
-                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-brand-secondary transition-transform duration-200"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-6 text-xs sm:text-sm text-brand-secondary leading-relaxed border-t border-slate-50 pt-3">
-                        Anda dapat langsung mengklik tombol "Tanya Relawan" yang tersedia di bagian bawah setiap artikel panduan. Tim relawan kami akan memberikan arahan alternatif khusus yang disesuaikan dengan merek perangkat atau kondisi sistem Anda.
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
+            </section>
+        </div>
     </main>
 
     <!-- FOOTER -->
-    <footer class="bg-white border-t border-brand-border py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between text-xs text-brand-secondary gap-4">
-            <div class="flex items-center space-x-2">
-                <span class="font-bold text-brand-dark">Klik Solusi</span>
-                <span>— Platform Panduan Teknologi Digital Sehari-hari.</span>
-            </div>
-            <div class="flex items-center space-x-6">
-                <a href="/katalog" class="hover:text-brand-dark">Katalog Panduan</a>
-                <a href="/tanya-relawan" class="hover:text-brand-dark">Tanya Relawan</a>
-                <a href="/tentang" class="text-brand-dark font-semibold">Tentang Kami</a>
-            </div>
-            <p class="text-brand-muted">
-                &copy; {{ date('Y') }} PT Solusi Digital Indonesia (Klik Solusi).
-            </p>
+    <footer class="bg-brand-surface border-t border-brand-border mt-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-brand-muted">
+            <p class="text-center sm:text-left">&copy; 2026 PT Solusi Digital Indonesia (Klik Solusi). Seluruh hak cipta dilindungi undang-undang.</p>
+            <a href="/portal-login" class="min-h-[44px] sm:min-h-0 py-2 sm:py-0 font-semibold text-brand-secondary hover:text-brand-dark transition-colors inline-flex items-center gap-1">
+                <span>Portal Admin &amp; Relawan</span>
+                <span aria-hidden="true">&rarr;</span>
+            </a>
         </div>
     </footer>
 
-    <!-- Interactive FAQ Script -->
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            lucide.createIcons();
-
-            const toggles = document.querySelectorAll('.faq-toggle');
-            toggles.forEach(toggle => {
-                toggle.addEventListener('click', function() {
-                    const content = this.nextElementSibling;
-                    const icon = this.querySelector('.faq-icon');
-                    const isHidden = content.classList.contains('hidden');
-
-                    // Close all
-                    document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
-                    document.querySelectorAll('.faq-icon').forEach(i => i.style.transform = 'rotate(0deg)');
-
-                    // Toggle current
-                    if (isHidden) {
-                        content.classList.remove('hidden');
-                        icon.style.transform = 'rotate(180deg)';
-                    }
-                });
+        (function () {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuOpenIcon = document.getElementById('menu-icon-open');
+            const menuCloseIcon = document.getElementById('menu-icon-close');
+            function setMobileMenu(open) {
+                mobileMenuBtn.setAttribute('aria-expanded', String(open));
+                mobileMenu.classList.toggle('hidden', !open);
+                menuOpenIcon.classList.toggle('hidden', open);
+                menuCloseIcon.classList.toggle('hidden', !open);
+            }
+            mobileMenuBtn.addEventListener('click', function () {
+                setMobileMenu(mobileMenuBtn.getAttribute('aria-expanded') !== 'true');
             });
-        });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
+                    setMobileMenu(false);
+                    mobileMenuBtn.focus();
+                }
+            });
+        })();
     </script>
 </body>
 </html>

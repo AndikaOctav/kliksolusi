@@ -333,13 +333,73 @@
                     </div>
 
                     <!-- Track Result -->
-                    <div id="track-result" class="hidden mt-4 p-5 sm:p-6 rounded-2xl bg-brand-surface border border-brand-border">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span id="track-res-code" class="text-base font-extrabold text-brand-dark"></span>
-                            <span id="track-res-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-brand-successBg text-brand-successText text-xs font-semibold"></span>
+                    <div id="track-result" class="hidden mt-4 p-5 sm:p-6 rounded-2xl bg-brand-surface border border-brand-border space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                            <p id="track-res-meta" class="text-xs font-medium text-brand-muted"></p>
+                            <span id="track-res-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-successBg text-brand-successText text-xs font-semibold"></span>
                         </div>
-                        <p id="track-res-title" class="mt-3 text-sm font-bold text-brand-dark"></p>
-                        <p id="track-res-note" class="mt-1.5 text-xs sm:text-sm text-brand-secondary leading-relaxed"></p>
+
+                        <!-- User Question Box -->
+                        <div class="rounded-xl bg-brand-subtle p-4">
+                            <p id="track-res-author" class="text-xs text-brand-muted font-medium"></p>
+                            <h2 id="track-res-title" class="mt-1 text-sm sm:text-base font-bold text-brand-dark"></h2>
+                            <p id="track-res-question" class="mt-1.5 text-xs sm:text-sm text-brand-secondary leading-relaxed"></p>
+                        </div>
+
+                        <!-- Volunteer Reply Card (shown when answered) -->
+                        <div id="track-reply-box" class="hidden rounded-xl border border-brand-border p-4 sm:p-5 space-y-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-full bg-brand-subtle border border-brand-border text-brand-dark text-xs font-bold inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                                    RP
+                                </span>
+                                <div class="min-w-0">
+                                    <p id="track-reply-name" class="text-sm font-bold text-brand-dark"></p>
+                                    <p id="track-reply-role" class="text-xs text-brand-muted"></p>
+                                </div>
+                            </div>
+
+                            <div id="track-reply-body" class="text-xs sm:text-sm text-brand-dark leading-relaxed space-y-2.5"></div>
+
+                            <figure class="rounded-xl bg-brand-subtle border border-brand-border p-6 flex flex-col items-center justify-center text-center">
+                                <svg class="w-6 h-6 text-brand-muted mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                    <polyline points="21 15 16 10 5 21"></polyline>
+                                </svg>
+                                <figcaption class="text-xs text-brand-secondary font-medium">
+                                    Ilustrasi Tangkapan Layar: Letak Menu &lsquo;Sampah&rsquo; (Trash) pada Aplikasi Galeri
+                                </figcaption>
+                            </figure>
+
+                            <p id="track-reply-closing" class="text-xs sm:text-sm font-medium text-brand-successText"></p>
+
+                            <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button
+                                    type="button"
+                                    id="mark-resolved-btn"
+                                    class="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#047857] hover:bg-[#065F46] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                                >
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    <span>Solusi Berhasil Membantu (Tandai Selesai)</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    id="followup-btn"
+                                    class="min-h-[44px] px-4 py-2.5 rounded-xl border border-brand-borderStrong bg-brand-surface hover:bg-brand-subtle text-brand-dark text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                                >
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                    <span>Tanya Lanjutan ke Relawan</span>
+                                </button>
+                            </div>
+                            <p id="resolved-feedback" class="hidden text-xs font-semibold text-brand-successText" role="status" aria-live="polite"></p>
+                        </div>
+
+                        <p id="track-waiting-note" class="hidden text-xs sm:text-sm text-brand-secondary leading-relaxed"></p>
                     </div>
 
                     <!-- Track Empty -->
@@ -514,16 +574,38 @@
                     } catch (e) {}
 
                     if (saved && saved.code === code) {
-                        document.getElementById('track-res-code').textContent = saved.code;
+                        document.getElementById('track-res-meta').textContent = '#' + saved.code + ' · Baru saja dikirim';
                         document.getElementById('track-res-badge').textContent = 'Menunggu Jawaban Relawan';
-                        document.getElementById('track-res-title').textContent = saved.judul;
-                        document.getElementById('track-res-note').textContent = 'Pertanyaan dari ' + saved.nama + ' (' + saved.kategori + ') telah masuk ke antrean relawan digital.';
+                        document.getElementById('track-res-author').textContent = 'Pertanyaan oleh: ' + saved.nama + ' (Kategori: ' + saved.kategori + ')';
+                        document.getElementById('track-res-title').textContent = '"' + saved.judul + '"';
+                        document.getElementById('track-res-question').textContent = 'Tiket Anda telah masuk ke antrean konsultasi relawan digital.';
+                        document.getElementById('track-reply-box').classList.add('hidden');
+                        const waitingEl = document.getElementById('track-waiting-note');
+                        waitingEl.textContent = 'Relawan akan meninjau pertanyaan Anda pada jam operasional (08.00 - 21.00 WIB).';
+                        waitingEl.classList.remove('hidden');
                         trackResult.classList.remove('hidden');
                     } else if (code === 'KS-2026-849') {
-                        document.getElementById('track-res-code').textContent = 'KS-2026-849 (Contoh)';
-                        document.getElementById('track-res-badge').textContent = 'Menunggu Jawaban Relawan';
-                        document.getElementById('track-res-title').textContent = 'Contoh: Memori HP Penuh Terus Padahal Galeri Foto Sudah Dihapus';
-                        document.getElementById('track-res-note').textContent = 'Ini adalah tampilan contoh pelacakan tiket. Pertanyaan nyata Anda akan muncul di sini setelah dikirim.';
+                        document.getElementById('track-res-meta').textContent = '#KS-2026-849 · Contoh Tiket Terjawab';
+                        document.getElementById('track-res-badge').textContent = 'Sudah Dijawab oleh Relawan';
+                        document.getElementById('track-res-author').textContent = 'Contoh Pertanyaan (Kategori: Perangkat & HP)';
+                        document.getElementById('track-res-title').textContent = '"Memori HP Samsung Penuh Terus Padahal Galeri Foto Sudah Dihapus"';
+                        document.getElementById('track-res-question').textContent = '"Saya sudah hapus foto galeri dan video kiriman WA, tetapi ruang penyimpanan tetap penuh. Mohon panduannya..."';
+                        document.getElementById('track-waiting-note').classList.add('hidden');
+
+                        const replyBox = document.getElementById('track-reply-box');
+                        document.getElementById('track-reply-name').textContent = 'Relawan Digital (Contoh Balasan)';
+                        document.getElementById('track-reply-role').textContent = 'Spesialisasi Android & Gadget';
+                        document.getElementById('track-reply-body').innerHTML =
+                            '<p>Pada HP Samsung Android, foto yang dihapus dari galeri tidak langsung hilang seketika, melainkan dipindahkan ke folder Sampah (Trash / Recycle Bin) selama 30 hari. Ikuti 4 langkah berikut:</p>' +
+                            '<ol class="list-decimal pl-5 space-y-1 font-medium">' +
+                            '<li>Buka aplikasi Galeri Foto di HP Samsung Anda.</li>' +
+                            '<li>Ketuk ikon Menu Garis Tiga (Menu) di pojok kanan bawah layar.</li>' +
+                            '<li>Pilih menu bergambar tempat sampah bertuliskan Sampah (Trash).</li>' +
+                            '<li>Ketuk tombol Kosongkan di pojok kanan atas, lalu konfirmasi penghapusan permanen.</li>' +
+                            '</ol>';
+                        document.getElementById('track-reply-closing').textContent = 'Setelah folder sampah dikosongkan, ruang penyimpanan HP akan langsung bertambah. Semoga membantu!';
+                        document.getElementById('resolved-feedback').classList.add('hidden');
+                        replyBox.classList.remove('hidden');
                         trackResult.classList.remove('hidden');
                     } else {
                         trackEmpty.classList.remove('hidden');
@@ -534,6 +616,19 @@
             trackForm.addEventListener('submit', function (event) {
                 event.preventDefault();
                 lookupTicket(kodeInput.value);
+            });
+
+            document.getElementById('mark-resolved-btn').addEventListener('click', function () {
+                document.getElementById('track-res-badge').textContent = 'Selesai · Teratasi';
+                const fb = document.getElementById('resolved-feedback');
+                fb.textContent = 'Terima kasih! Status tiket telah ditandai sebagai selesai.';
+                fb.classList.remove('hidden');
+            });
+
+            document.getElementById('followup-btn').addEventListener('click', function () {
+                switchTab('kirim');
+                judulInput.value = 'Lanjutan Tiket ' + (kodeInput.value.trim().toUpperCase() || 'KS-2026-849');
+                detailInput.focus();
             });
 
             // Handle URL params (?tab=cek&kode=...)
