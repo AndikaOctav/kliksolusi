@@ -22,6 +22,14 @@ Route::get('/tanya-relawan', function () {
     return view('tanya-relawan');
 })->name('tanya-relawan');
 
+Route::get('/tiket-berhasil', function () {
+    return view('tiket-berhasil');
+})->name('tiket-berhasil');
+
+Route::get('/konfirmasi-penilaian', function () {
+    return view('konfirmasi-penilaian');
+})->name('konfirmasi-penilaian');
+
 Route::get('/tentang', function () {
     return view('tentang');
 })->name('tentang');

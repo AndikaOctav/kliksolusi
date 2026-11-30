@@ -514,9 +514,7 @@
                     return;
                 }
                 feedbackError.classList.add('hidden');
-                feedbackStatus.classList.remove('hidden');
-                feedbackStatus.textContent = 'Masukan Anda telah dicatat. Terima kasih telah membantu meningkatkan kualitas panduan Klik Solusi.';
-                feedbackNote.value = '';
+                window.location.href = '/konfirmasi-penilaian?judul=' + encodeURIComponent(@json($guide['title'])) + '&kategori=' + encodeURIComponent(@json($guide['category']));
             });
 
             // Portal Modal
