@@ -75,6 +75,39 @@
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased bg-brand-canvas text-brand-text overflow-x-hidden">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:bg-brand-dark focus:text-white focus:rounded-lg focus:text-sm focus:font-semibold">
+        Langsung ke konten utama
+    </a>
+
+    <!-- NAVBAR -->
+    <header class="bg-brand-surface border-b border-brand-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+            <x-brand-logo />
+
+            <nav class="hidden md:flex items-center gap-7 text-sm" aria-label="Navigasi utama">
+                <a href="/" class="py-2 font-medium text-brand-secondary hover:text-brand-dark transition-colors">Beranda</a>
+                <a href="/katalog" aria-current="page" class="relative py-2 font-bold text-brand-dark">
+                    Katalog Panduan
+                    <span class="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-brand-dark rounded-full" aria-hidden="true"></span>
+                </a>
+                <a href="/tanya-relawan" class="py-2 font-medium text-brand-secondary hover:text-brand-dark transition-colors">Tanya Relawan</a>
+                <a href="/tentang" class="py-2 font-medium text-brand-secondary hover:text-brand-dark transition-colors">Tentang KlikSolusi</a>
+            </nav>
+
+            <button type="button" id="mobile-menu-btn" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-brand-border bg-brand-surface text-brand-dark hover:bg-brand-subtle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu navigasi">
+                <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+
+        <nav id="mobile-menu" class="hidden md:hidden border-t border-brand-border bg-brand-surface px-4 py-3 space-y-1" aria-label="Navigasi seluler">
+            <a href="/" class="flex items-center min-h-[44px] px-3 rounded-lg text-brand-secondary font-medium text-sm">Beranda</a>
+            <a href="/katalog" aria-current="page" class="flex items-center min-h-[44px] px-3 rounded-lg bg-brand-subtle text-brand-dark font-bold text-sm">Katalog Panduan</a>
+            <a href="/tanya-relawan" class="flex items-center min-h-[44px] px-3 rounded-lg text-brand-secondary font-medium text-sm">Tanya Relawan</a>
+            <a href="/tentang" class="flex items-center min-h-[44px] px-3 rounded-lg text-brand-secondary font-medium text-sm">Tentang KlikSolusi</a>
+        </nav>
+    </header>
+
     <main id="main-content" class="flex-1 py-6 sm:py-8">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- BREADCRUMB -->
@@ -273,33 +306,11 @@
             <p class="text-center sm:text-left">
                 &copy; 2026 PT Solusi Digital Indonesia (Klik Solusi). Seluruh hak cipta dilindungi undang-undang.
             </p>
-            <button type="button" id="portal-modal-trigger" class="min-h-[44px] sm:min-h-0 py-2 sm:py-0 font-semibold text-brand-secondary hover:text-brand-dark transition-colors inline-flex items-center gap-1">
-                <span>Portal Admin &amp; Relawan (Segera Hadir)</span>
-            </button>
+            <a href="/katalog" class="min-h-[44px] sm:min-h-0 py-2 sm:py-0 font-semibold text-brand-secondary hover:text-brand-dark transition-colors">
+                Katalog Panduan
+            </a>
         </div>
     </footer>
-
-    <!-- PORTAL MODAL -->
-    <div id="portal-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50" role="dialog" aria-modal="true" aria-labelledby="portal-modal-title">
-        <div class="bg-brand-surface rounded-2xl border border-brand-border max-w-md w-full p-6 shadow-lg">
-            <div class="flex items-start justify-between gap-4">
-                <h2 id="portal-modal-title" class="text-base font-bold text-brand-dark">Portal Admin &amp; Relawan</h2>
-                <button type="button" id="portal-modal-close" class="w-9 h-9 rounded-lg hover:bg-brand-subtle inline-flex items-center justify-center text-brand-secondary" aria-label="Tutup dialog">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-            <p class="mt-3 text-sm text-brand-secondary leading-relaxed">
-                Halaman masuk khusus relawan dan pengelola sedang disiapkan. Untuk mengajukan pertanyaan atau konsultasi kendala digital, gunakan halaman Tanya Relawan.
-            </p>
-            <div class="mt-5 flex flex-col-reverse sm:flex-row justify-end gap-2">
-                <button type="button" id="portal-modal-cancel" class="min-h-[44px] px-4 py-2 rounded-xl border border-brand-borderStrong text-sm font-semibold text-brand-dark hover:bg-brand-subtle transition-colors">Tutup</button>
-                <a href="/tanya-relawan" class="min-h-[44px] px-4 py-2 rounded-xl bg-brand-dark hover:bg-brand-darkHover text-white text-sm font-semibold inline-flex items-center justify-center transition-colors">Ke Tanya Relawan</a>
-            </div>
-        </div>
-    </div>
 
     <script>
         (function () {
@@ -362,36 +373,10 @@
                 feedbackError.classList.add('hidden');
             });
 
-            // Portal Modal
-            const portalTrigger = document.getElementById('portal-modal-trigger');
-            const portalModal = document.getElementById('portal-modal');
-            const portalClose = document.getElementById('portal-modal-close');
-            const portalCancel = document.getElementById('portal-modal-cancel');
-
-            function openPortalModal() {
-                portalModal.classList.remove('hidden');
-                portalClose.focus();
-            }
-
-            function closePortalModal() {
-                portalModal.classList.add('hidden');
-                portalTrigger.focus();
-            }
-
-            portalTrigger.addEventListener('click', openPortalModal);
-            portalClose.addEventListener('click', closePortalModal);
-            portalCancel.addEventListener('click', closePortalModal);
-            portalModal.addEventListener('click', function (event) {
-                if (event.target === portalModal) closePortalModal();
-            });
-
             document.addEventListener('keydown', function (event) {
-                if (event.key === 'Escape') {
-                    if (!portalModal.classList.contains('hidden')) closePortalModal();
-                    if (mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
-                        setMobileMenu(false);
-                        mobileMenuBtn.focus();
-                    }
+                if (event.key === 'Escape' && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
+                    setMobileMenu(false);
+                    mobileMenuBtn.focus();
                 }
             });
         })();

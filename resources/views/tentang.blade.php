@@ -62,14 +62,7 @@
     <!-- NAVBAR -->
     <header class="bg-brand-surface border-b border-brand-border sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
-            <a href="/" class="flex items-center gap-3 shrink-0 rounded-lg py-1">
-                <span class="w-9 h-9 rounded-xl bg-brand-dark flex items-center justify-center text-white" aria-hidden="true">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                    </svg>
-                </span>
-                <span class="text-lg sm:text-xl font-bold tracking-tight text-brand-dark">Klik Solusi</span>
-            </a>
+            <x-brand-logo />
 
             <nav class="hidden md:flex items-center gap-7 text-sm" aria-label="Navigasi utama">
                 <a href="/" class="py-2 font-medium text-brand-secondary hover:text-brand-dark transition-colors">Beranda</a>
@@ -278,13 +271,13 @@
 
                     <details class="bg-brand-surface rounded-2xl border border-brand-border p-5">
                         <summary class="flex items-center justify-between gap-4 text-sm font-bold text-brand-dark">
-                            <span>Bagaimana cara masuk ke Portal Admin &amp; Relawan KlikSolusi?</span>
+                            <span>Bagaimana cara menghubungi tim KlikSolusi jika menemukan panduan yang perlu diperbarui?</span>
                             <svg class="faq-chevron w-4 h-4 text-brand-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polyline points="6 9 12 15 18 9"></polyline>
                             </svg>
                         </summary>
                         <p class="mt-2.5 text-xs sm:text-sm text-brand-secondary leading-relaxed">
-                            Relawan terdaftar dapat masuk melalui halaman <a href="/portal-login" class="font-semibold text-brand-dark underline underline-offset-4">Portal Admin &amp; Relawan</a> di bagian bawah website.
+                            Anda dapat mengirimkan masukan langsung melalui kolom penilaian di bagian bawah setiap panduan atau mengajukan pertanyaan lewat halaman <a href="/tanya-relawan" class="font-semibold text-brand-dark underline underline-offset-4">Tanya Relawan</a>.
                         </p>
                     </details>
                 </div>
@@ -296,9 +289,8 @@
     <footer class="bg-brand-surface border-t border-brand-border mt-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-brand-muted">
             <p class="text-center sm:text-left">&copy; 2026 PT Solusi Digital Indonesia (Klik Solusi). Seluruh hak cipta dilindungi undang-undang.</p>
-            <a href="/portal-login" class="min-h-[44px] sm:min-h-0 py-2 sm:py-0 font-semibold text-brand-secondary hover:text-brand-dark transition-colors inline-flex items-center gap-1">
-                <span>Portal Admin &amp; Relawan</span>
-                <span aria-hidden="true">&rarr;</span>
+            <a href="/katalog" class="min-h-[44px] sm:min-h-0 py-2 sm:py-0 font-semibold text-brand-secondary hover:text-brand-dark transition-colors">
+                Katalog Panduan
             </a>
         </div>
     </footer>

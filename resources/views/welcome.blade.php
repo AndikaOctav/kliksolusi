@@ -80,14 +80,7 @@
     <!-- NAVBAR -->
     <header class="bg-brand-surface border-b border-brand-border sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
-            <a href="/" class="flex items-center gap-3 shrink-0 rounded-lg py-1">
-                <span class="w-9 h-9 rounded-xl bg-brand-dark flex items-center justify-center text-white" aria-hidden="true">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                    </svg>
-                </span>
-                <span class="text-lg sm:text-xl font-bold tracking-tight text-brand-dark">Klik Solusi</span>
-            </a>
+            <x-brand-logo />
 
             <!-- Desktop Navigation -->
             <nav class="hidden md:flex items-center gap-7 text-sm" aria-label="Navigasi utama">
@@ -359,31 +352,31 @@
 
                 <!-- Guides Grid -->
                 <div id="guides-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                    <!-- Card 1 -->
+                    @foreach ($featuredGuides as $guide)
                     <a
-                        href="/panduan/ubah-dokumen-word-ke-pdf"
+                        href="{{ route('panduan.show', $guide->slug) }}"
                         data-guide-card
-                        data-category="Dokumen & Office"
-                        data-keywords="ubah dokumen word menjadi pdf tanpa aplikasi tambahan konversi cetak"
-                        class="group flex flex-col justify-between bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-borderStrong hover:shadow-sm transition-all p-4"
+                        data-category="{{ $guide->category?->name ?? 'Umum' }}"
+                        data-keywords="{{ strtolower($guide->title . ' ' . $guide->problem_summary . ' ' . ($guide->category?->name ?? '')) }}"
+                        class="group flex flex-col justify-between h-full bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-borderStrong hover:shadow-sm transition-all p-4 min-w-0"
                     >
-                        <div>
+                        <div class="min-w-0">
                             <div class="h-28 rounded-xl bg-brand-subtle p-3.5 flex items-start justify-between">
                                 <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-brand-surface text-[11px] font-semibold text-brand-secondary border border-brand-border">
-                                    Dokumen &amp; Office
+                                    {{ $guide->category?->name ?? 'Umum' }}
                                 </span>
-                                <svg class="w-5 h-5 text-brand-muted mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <svg class="w-5 h-5 text-brand-muted mt-1 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                                     <polyline points="14 2 14 8 20 8"></polyline>
                                 </svg>
                             </div>
-                            <h3 class="mt-3.5 text-sm sm:text-[15px] font-bold text-brand-dark leading-snug group-hover:underline underline-offset-4">
-                                Cara Mengubah Dokumen Word Menjadi PDF Tanpa Aplikasi Tambahan
+                            <h3 class="mt-3.5 text-sm sm:text-[15px] font-bold text-brand-dark leading-snug group-hover:underline underline-offset-4 line-clamp-2 break-words">
+                                {{ $guide->title }}
                             </h3>
                         </div>
                         <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-                            <span class="text-brand-muted font-medium">Estimasi: 3 Menit</span>
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-successBg text-brand-successText font-semibold">
+                            <span class="text-brand-muted font-medium">Estimasi: {{ $guide->estimated_minutes }} Menit</span>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-successBg text-brand-successText font-semibold shrink-0">
                                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg>
@@ -391,171 +384,7 @@
                             </span>
                         </div>
                     </a>
-
-                    <!-- Card 2 -->
-                    <a
-                        href="/panduan/mengatasi-memori-hp-penuh"
-                        data-guide-card
-                        data-category="Perangkat & HP"
-                        data-keywords="mengatasi memori hp penuh terus padahal galeri foto sudah bersih penyimpanan android cache"
-                        class="group flex flex-col justify-between bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-borderStrong hover:shadow-sm transition-all p-4"
-                    >
-                        <div>
-                            <div class="h-28 rounded-xl bg-brand-subtle p-3.5 flex items-start justify-between">
-                                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-brand-surface text-[11px] font-semibold text-brand-secondary border border-brand-border">
-                                    Perangkat &amp; HP
-                                </span>
-                                <svg class="w-5 h-5 text-brand-muted mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                                </svg>
-                            </div>
-                            <h3 class="mt-3.5 text-sm sm:text-[15px] font-bold text-brand-dark leading-snug group-hover:underline underline-offset-4">
-                                Mengatasi Memori HP Penuh Terus Padahal Galeri Foto Sudah Bersih
-                            </h3>
-                        </div>
-                        <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-                            <span class="text-brand-muted font-medium">Estimasi: 4 Menit</span>
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-successBg text-brand-successText font-semibold">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                                <span>Langkah Bergambar</span>
-                            </span>
-                        </div>
-                    </a>
-
-                    <!-- Card 3 -->
-                    <a
-                        href="/panduan/kirim-berkas-email-besar"
-                        data-guide-card
-                        data-category="Komunikasi & Email"
-                        data-keywords="langkah aman mengirim berkas lebih dari 25 mb melalui email lampiran gmail google drive"
-                        class="group flex flex-col justify-between bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-borderStrong hover:shadow-sm transition-all p-4"
-                    >
-                        <div>
-                            <div class="h-28 rounded-xl bg-brand-subtle p-3.5 flex items-start justify-between">
-                                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-brand-surface text-[11px] font-semibold text-brand-secondary border border-brand-border">
-                                    Komunikasi &amp; Email
-                                </span>
-                                <svg class="w-5 h-5 text-brand-muted mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                                    <polyline points="22,6 12,13 2,6"></polyline>
-                                </svg>
-                            </div>
-                            <h3 class="mt-3.5 text-sm sm:text-[15px] font-bold text-brand-dark leading-snug group-hover:underline underline-offset-4">
-                                Langkah Aman Mengirim Berkas Lebih dari 25 MB Melalui Email
-                            </h3>
-                        </div>
-                        <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-                            <span class="text-brand-muted font-medium">Estimasi: 3 Menit</span>
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-successBg text-brand-successText font-semibold">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                                <span>Langkah Bergambar</span>
-                            </span>
-                        </div>
-                    </a>
-
-                    <!-- Card 4 -->
-                    <a
-                        href="/panduan/membuat-kuesioner-google-forms"
-                        data-guide-card
-                        data-category="Penyimpanan & Cloud"
-                        data-keywords="cara membuat kuesioner formulir pendaftaran di google forms google drive"
-                        class="group flex flex-col justify-between bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-borderStrong hover:shadow-sm transition-all p-4"
-                    >
-                        <div>
-                            <div class="h-28 rounded-xl bg-brand-subtle p-3.5 flex items-start justify-between">
-                                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-brand-surface text-[11px] font-semibold text-brand-secondary border border-brand-border">
-                                    Penyimpanan &amp; Cloud
-                                </span>
-                                <svg class="w-5 h-5 text-brand-muted mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-                                </svg>
-                            </div>
-                            <h3 class="mt-3.5 text-sm sm:text-[15px] font-bold text-brand-dark leading-snug group-hover:underline underline-offset-4">
-                                Cara Membuat Kuesioner &amp; Formulir Pendaftaran di Google Forms
-                            </h3>
-                        </div>
-                        <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-                            <span class="text-brand-muted font-medium">Estimasi: 5 Menit</span>
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-successBg text-brand-successText font-semibold">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                                <span>Langkah Bergambar</span>
-                            </span>
-                        </div>
-                    </a>
-
-                    <!-- Card 5 -->
-                    <a
-                        href="/panduan/cadangkan-chat-whatsapp-google-drive"
-                        data-guide-card
-                        data-category="Komunikasi & Email"
-                        data-keywords="mencadangkan memulihkan chat whatsapp ke akun google drive backup"
-                        class="group flex flex-col justify-between bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-borderStrong hover:shadow-sm transition-all p-4"
-                    >
-                        <div>
-                            <div class="h-28 rounded-xl bg-brand-subtle p-3.5 flex items-start justify-between">
-                                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-brand-surface text-[11px] font-semibold text-brand-secondary border border-brand-border">
-                                    Komunikasi &amp; Email
-                                </span>
-                                <svg class="w-5 h-5 text-brand-muted mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                                    <polyline points="22,6 12,13 2,6"></polyline>
-                                </svg>
-                            </div>
-                            <h3 class="mt-3.5 text-sm sm:text-[15px] font-bold text-brand-dark leading-snug group-hover:underline underline-offset-4">
-                                Mencadangkan &amp; Memulihkan Chat WhatsApp ke Akun Google Drive
-                            </h3>
-                        </div>
-                        <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-                            <span class="text-brand-muted font-medium">Estimasi: 4 Menit</span>
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-successBg text-brand-successText font-semibold">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                                <span>Langkah Bergambar</span>
-                            </span>
-                        </div>
-                    </a>
-
-                    <!-- Card 6 -->
-                    <a
-                        href="/panduan/antrean-paspor-m-paspor"
-                        data-guide-card
-                        data-category="Layanan Publik Digital"
-                        data-keywords="panduan mengakses layanan antrean paspor via aplikasi m-paspor imigrasi publik"
-                        class="group flex flex-col justify-between bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-borderStrong hover:shadow-sm transition-all p-4"
-                    >
-                        <div>
-                            <div class="h-28 rounded-xl bg-brand-subtle p-3.5 flex items-start justify-between">
-                                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-brand-surface text-[11px] font-semibold text-brand-secondary border border-brand-border">
-                                    Layanan Publik Digital
-                                </span>
-                                <svg class="w-5 h-5 text-brand-muted mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M3 21h18"></path>
-                                    <path d="M5 21V7l8-4v18"></path>
-                                    <path d="M19 21V11l-6-4"></path>
-                                </svg>
-                            </div>
-                            <h3 class="mt-3.5 text-sm sm:text-[15px] font-bold text-brand-dark leading-snug group-hover:underline underline-offset-4">
-                                Panduan Mengakses Layanan Antrean Paspor via Aplikasi M-Paspor
-                            </h3>
-                        </div>
-                        <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-                            <span class="text-brand-muted font-medium">Estimasi: 6 Menit</span>
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-successBg text-brand-successText font-semibold">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                                <span>Langkah Bergambar</span>
-                            </span>
-                        </div>
-                    </a>
+                    @endforeach
                 </div>
 
                 <!-- Empty State -->
@@ -618,55 +447,11 @@
             <p class="text-center sm:text-left">
                 &copy; 2026 PT Solusi Digital Indonesia (Klik Solusi). Seluruh hak cipta dilindungi undang-undang.
             </p>
-            <button
-                type="button"
-                id="portal-modal-trigger"
-                class="min-h-[44px] sm:min-h-0 py-2 sm:py-0 font-semibold text-brand-secondary hover:text-brand-dark transition-colors inline-flex items-center gap-1"
-            >
-                <span>Portal Admin &amp; Relawan (Segera Hadir)</span>
-            </button>
+            <a href="/tentang" class="min-h-[44px] sm:min-h-0 py-2 sm:py-0 font-semibold text-brand-secondary hover:text-brand-dark transition-colors">
+                Tentang KlikSolusi
+            </a>
         </div>
     </footer>
-
-    <!-- PORTAL MODAL (accessible, Escape-closable) -->
-    <div id="portal-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50" role="dialog" aria-modal="true" aria-labelledby="portal-modal-title">
-        <div class="bg-brand-surface rounded-2xl border border-brand-border max-w-md w-full p-6 shadow-lg">
-            <div class="flex items-start justify-between gap-4">
-                <h2 id="portal-modal-title" class="text-base font-bold text-brand-dark">
-                    Portal Admin &amp; Relawan
-                </h2>
-                <button
-                    type="button"
-                    id="portal-modal-close"
-                    class="w-9 h-9 rounded-lg hover:bg-brand-subtle inline-flex items-center justify-center text-brand-secondary"
-                    aria-label="Tutup dialog"
-                >
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-            <p class="mt-3 text-sm text-brand-secondary leading-relaxed">
-                Halaman masuk khusus relawan dan pengelola sedang disiapkan. Untuk mengajukan pertanyaan atau konsultasi kendala digital, gunakan halaman Tanya Relawan.
-            </p>
-            <div class="mt-5 flex flex-col-reverse sm:flex-row justify-end gap-2">
-                <button
-                    type="button"
-                    id="portal-modal-cancel"
-                    class="min-h-[44px] px-4 py-2 rounded-xl border border-brand-borderStrong text-sm font-semibold text-brand-dark hover:bg-brand-subtle transition-colors"
-                >
-                    Tutup
-                </button>
-                <a
-                    href="/tanya-relawan"
-                    class="min-h-[44px] px-4 py-2 rounded-xl bg-brand-dark hover:bg-brand-darkHover text-white text-sm font-semibold inline-flex items-center justify-center transition-colors"
-                >
-                    Ke Tanya Relawan
-                </a>
-            </div>
-        </div>
-    </div>
 
     <script>
         (function () {
@@ -833,40 +618,10 @@
             resetFilterTop.addEventListener('click', resetAllFilters);
             resetFilterEmpty.addEventListener('click', resetAllFilters);
 
-            // Portal Modal
-            const portalTrigger = document.getElementById('portal-modal-trigger');
-            const portalModal = document.getElementById('portal-modal');
-            const portalClose = document.getElementById('portal-modal-close');
-            const portalCancel = document.getElementById('portal-modal-cancel');
-
-            function openPortalModal() {
-                portalModal.classList.remove('hidden');
-                portalClose.focus();
-            }
-
-            function closePortalModal() {
-                portalModal.classList.add('hidden');
-                portalTrigger.focus();
-            }
-
-            portalTrigger.addEventListener('click', openPortalModal);
-            portalClose.addEventListener('click', closePortalModal);
-            portalCancel.addEventListener('click', closePortalModal);
-            portalModal.addEventListener('click', function (event) {
-                if (event.target === portalModal) {
-                    closePortalModal();
-                }
-            });
-
             document.addEventListener('keydown', function (event) {
-                if (event.key === 'Escape') {
-                    if (!portalModal.classList.contains('hidden')) {
-                        closePortalModal();
-                    }
-                    if (mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
-                        setMobileMenu(false);
-                        mobileMenuBtn.focus();
-                    }
+                if (event.key === 'Escape' && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
+                    setMobileMenu(false);
+                    mobileMenuBtn.focus();
                 }
             });
         })();

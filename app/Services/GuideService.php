@@ -5,8 +5,10 @@ namespace App\Services;
 use App\Models\Category;
 use App\Models\SearchLog;
 use App\Models\Solution;
+use App\Models\SolutionStep;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Str;
 
 class GuideService
 {
@@ -25,9 +27,47 @@ class GuideService
             ->with('category')
             ->where('is_published', true)
             ->orderByDesc('is_featured')
-            ->orderByDesc('view_count')
+            ->orderByDesc('id')
             ->limit($limit)
             ->get();
+    }
+
+    public function createGuide(array $data, ?int $authorId = null): Solution
+    {
+        $baseSlug = Str::slug($data['title']);
+        $slug = $baseSlug;
+        $counter = 2;
+        while (Solution::where('slug', $slug)->exists()) {
+            $slug = "{$baseSlug}-{$counter}";
+            $counter++;
+        }
+
+        $solution = Solution::create([
+            'category_id' => $data['category_id'],
+            'author_id' => $authorId,
+            'title' => $data['title'],
+            'slug' => $slug,
+            'problem_summary' => $data['problem_summary'],
+            'difficulty' => $data['difficulty'],
+            'estimated_minutes' => $data['estimated_minutes'],
+            'is_featured' => (bool) ($data['is_featured'] ?? true),
+            'is_published' => true,
+            'published_at' => now(),
+        ]);
+
+        foreach (array_values($data['steps']) as $idx => $step) {
+            SolutionStep::create([
+                'solution_id' => $solution->id,
+                'step_number' => $idx + 1,
+                'step_title' => $step['step_title'],
+                'instruction' => $step['instruction'],
+                'tip_text' => $step['tip_text'] ?: null,
+                'illustration_caption' => $step['illustration_caption'] ?: ('Ilustrasi Langkah ' . ($idx + 1)),
+                'icon_key' => $step['icon_key'] ?? 'doc',
+            ]);
+        }
+
+        return $solution;
     }
 
     public function searchGuides(string $query = '', array $categorySlugs = [], array $difficulties = []): Collection
@@ -83,7 +123,7 @@ class GuideService
         match ($sort) {
             'duration-asc' => $builder->orderBy('estimated_minutes'),
             'title-asc' => $builder->orderBy('title'),
-            default => $builder->orderByDesc('is_featured')->orderByDesc('view_count'),
+            default => $builder->orderByDesc('is_featured')->orderByDesc('id'),
         };
 
         return $builder->paginate($perPage)->withQueryString();

@@ -23,7 +23,7 @@ class UserSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'relawan@kliksolusi.id'],
             [
-                'name' => 'Rian Pratama',
+                'name' => 'Andika Octavianto',
                 'password' => Hash::make('password'),
                 'role' => 'volunteer',
                 'is_active' => true,

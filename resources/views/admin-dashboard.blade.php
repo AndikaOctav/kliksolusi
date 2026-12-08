@@ -71,17 +71,7 @@
     >
         <div>
             <div class="h-16 sm:h-[72px] px-5 border-b border-brand-border flex items-center justify-between gap-2">
-                <a href="/" class="flex items-center gap-2.5 rounded-lg py-1">
-                    <span class="w-8 h-8 rounded-lg bg-brand-dark flex items-center justify-center text-white shrink-0" aria-hidden="true">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                        </svg>
-                    </span>
-                    <div>
-                        <span class="block text-sm font-bold text-brand-dark leading-none">KlikSolusi</span>
-                        <span class="inline-block mt-1 px-1.5 py-0.5 rounded bg-brand-infoBg text-brand-infoText text-[10px] font-bold uppercase">Admin</span>
-                    </div>
-                </a>
+                <x-brand-logo size="sm" badge="Admin" badge-class="bg-brand-infoBg text-brand-infoText" />
                 <button type="button" id="close-sidebar-btn" class="lg:hidden w-9 h-9 rounded-lg hover:bg-brand-subtle inline-flex items-center justify-center text-brand-secondary" aria-label="Tutup menu samping">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -188,6 +178,12 @@
                         Data Contoh (Pratinjau)
                     </span>
                     <a
+                        href="{{ route('admin.panduan.create') }}"
+                        class="min-h-[40px] px-3.5 py-2 rounded-xl border border-brand-borderStrong bg-brand-surface hover:bg-brand-subtle text-brand-dark text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                    >
+                        <span>+ Tambah Panduan</span>
+                    </a>
+                    <a
                         href="{{ route('admin.laporan.csv', ['q' => $tableQuery]) }}"
                         class="min-h-[40px] px-3.5 py-2 rounded-xl bg-brand-dark hover:bg-brand-darkHover text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                     >
@@ -203,6 +199,11 @@
         </header>
 
         <main id="main-content" class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6">
+            @if (session('guide_created'))
+                <p class="p-3.5 rounded-xl bg-brand-successBg text-brand-successText text-xs sm:text-sm font-semibold" role="status">
+                    {{ session('guide_created') }}
+                </p>
+            @endif
             <!-- NOTICE BANNER -->
             <p class="text-xs text-brand-secondary bg-brand-surface border border-brand-border rounded-xl px-4 py-2.5">
                 <strong>Catatan Pratinjau:</strong> Angka metrik di bawah ini adalah data contoh antarmuka sebelum terhubung ke basis data analitik produksi.

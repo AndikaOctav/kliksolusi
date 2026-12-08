@@ -71,17 +71,7 @@
     >
         <div>
             <div class="h-16 sm:h-[72px] px-5 border-b border-brand-border flex items-center justify-between gap-2">
-                <a href="/" class="flex items-center gap-2.5 rounded-lg py-1">
-                    <span class="w-8 h-8 rounded-lg bg-brand-dark flex items-center justify-center text-white shrink-0" aria-hidden="true">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                        </svg>
-                    </span>
-                    <div>
-                        <span class="block text-sm font-bold text-brand-dark leading-none">KlikSolusi</span>
-                        <span class="inline-block mt-1 px-1.5 py-0.5 rounded bg-brand-successBg text-brand-successText text-[10px] font-bold uppercase">Relawan</span>
-                    </div>
-                </a>
+                <x-brand-logo size="sm" badge="Relawan" badge-class="bg-brand-successBg text-brand-successText" />
                 <button type="button" id="close-sidebar-btn" class="lg:hidden w-9 h-9 rounded-lg hover:bg-brand-subtle inline-flex items-center justify-center text-brand-secondary" aria-label="Tutup menu samping">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <line x1="18" y1="6" x2="6" y2="18"></line>

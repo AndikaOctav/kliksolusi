@@ -62,14 +62,7 @@
     <header class="bg-brand-surface border-b border-brand-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
-                <a href="/" class="flex items-center gap-2.5 shrink-0 rounded-lg py-1">
-                    <span class="w-9 h-9 rounded-xl bg-brand-dark flex items-center justify-center text-white" aria-hidden="true">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                        </svg>
-                    </span>
-                    <span class="text-lg font-bold tracking-tight text-brand-dark">Klik Solusi</span>
-                </a>
+                <x-brand-logo />
                 <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-lg bg-brand-infoBg text-brand-infoText text-[11px] font-bold tracking-wide uppercase">
                     Portal Pengelola
                 </span>

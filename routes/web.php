@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\GuideManagementController;
 use App\Http\Controllers\Auth\PortalAuthController;
 use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\GuideController;
@@ -43,6 +44,8 @@ Route::redirect('/login', '/portal-login')->name('login');
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
     Route::get('/admin/laporan/csv', [DashboardController::class, 'exportCsv'])->name('admin.laporan.csv');
+    Route::get('/admin/panduan/tambah', [GuideManagementController::class, 'create'])->name('admin.panduan.create');
+    Route::post('/admin/panduan', [GuideManagementController::class, 'store'])->name('admin.panduan.store');
     Route::redirect('/admin', '/admin/dashboard');
 });
 

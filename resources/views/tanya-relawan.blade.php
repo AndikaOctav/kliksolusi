@@ -62,14 +62,7 @@
     <!-- NAVBAR -->
     <header class="bg-brand-surface border-b border-brand-border sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
-            <a href="/" class="flex items-center gap-3 shrink-0 rounded-lg py-1">
-                <span class="w-9 h-9 rounded-xl bg-brand-dark flex items-center justify-center text-white" aria-hidden="true">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                    </svg>
-                </span>
-                <span class="text-lg sm:text-xl font-bold tracking-tight text-brand-dark">Klik Solusi</span>
-            </a>
+            <x-brand-logo />
 
             <nav class="hidden md:flex items-center gap-7 text-sm" aria-label="Navigasi utama">
                 <a href="/" class="py-2 font-medium text-brand-secondary hover:text-brand-dark transition-colors">Beranda</a>
@@ -434,32 +427,11 @@
     <footer class="bg-brand-surface border-t border-brand-border mt-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-brand-muted">
             <p class="text-center sm:text-left">&copy; 2026 PT Solusi Digital Indonesia (Klik Solusi). Seluruh hak cipta dilindungi undang-undang.</p>
-            <button type="button" id="portal-modal-trigger" class="min-h-[44px] sm:min-h-0 py-2 sm:py-0 font-semibold text-brand-secondary hover:text-brand-dark transition-colors">
-                Portal Admin &amp; Relawan (Segera Hadir)
-            </button>
+            <a href="/tentang" class="min-h-[44px] sm:min-h-0 py-2 sm:py-0 font-semibold text-brand-secondary hover:text-brand-dark transition-colors">
+                Tentang KlikSolusi
+            </a>
         </div>
     </footer>
-
-    <!-- PORTAL MODAL -->
-    <div id="portal-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50" role="dialog" aria-modal="true" aria-labelledby="portal-modal-title">
-        <div class="bg-brand-surface rounded-2xl border border-brand-border max-w-md w-full p-6 shadow-lg">
-            <div class="flex items-start justify-between gap-4">
-                <h2 id="portal-modal-title" class="text-base font-bold text-brand-dark">Portal Admin &amp; Relawan</h2>
-                <button type="button" id="portal-modal-close" class="w-9 h-9 rounded-lg hover:bg-brand-subtle inline-flex items-center justify-center text-brand-secondary" aria-label="Tutup dialog">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-            <p class="mt-3 text-sm text-brand-secondary leading-relaxed">
-                Halaman masuk khusus relawan dan pengelola sedang disiapkan. Untuk mengajukan pertanyaan atau konsultasi kendala digital, gunakan formulir di halaman ini.
-            </p>
-            <div class="mt-5 flex justify-end">
-                <button type="button" id="portal-modal-cancel" class="min-h-[44px] px-4 py-2 rounded-xl bg-brand-dark hover:bg-brand-darkHover text-white text-sm font-semibold">Tutup</button>
-            </div>
-        </div>
-    </div>
 
     <script>
         (function () {
@@ -516,21 +488,10 @@
                 }
             });
 
-            // Portal Modal
-            const portalTrigger = document.getElementById('portal-modal-trigger');
-            const portalModal = document.getElementById('portal-modal');
-            const portalClose = document.getElementById('portal-modal-close');
-            const portalCancel = document.getElementById('portal-modal-cancel');
-            function openPortalModal() { portalModal.classList.remove('hidden'); portalClose.focus(); }
-            function closePortalModal() { portalModal.classList.add('hidden'); portalTrigger.focus(); }
-            portalTrigger.addEventListener('click', openPortalModal);
-            portalClose.addEventListener('click', closePortalModal);
-            portalCancel.addEventListener('click', closePortalModal);
-            portalModal.addEventListener('click', function (e) { if (e.target === portalModal) closePortalModal(); });
             document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape') {
-                    if (!portalModal.classList.contains('hidden')) closePortalModal();
-                    if (mobileMenuBtn.getAttribute('aria-expanded') === 'true') { setMobileMenu(false); mobileMenuBtn.focus(); }
+                if (e.key === 'Escape' && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
+                    setMobileMenu(false);
+                    mobileMenuBtn.focus();
                 }
             });
         })();
