@@ -91,21 +91,21 @@
                         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
                         <span>Kelola Panduan</span>
                     </span>
-                    <span class="px-2 py-0.5 rounded-md bg-brand-subtle text-[11px] font-semibold text-brand-secondary">9</span>
+                    <span class="px-2 py-0.5 rounded-md bg-brand-subtle text-[11px] font-semibold text-brand-secondary">{{ $summary['total_guides'] }}</span>
                 </a>
                 <a href="#topik-populer" class="sidebar-anchor flex items-center justify-between gap-2 min-h-[44px] px-3 rounded-xl text-brand-secondary hover:bg-brand-subtle hover:text-brand-dark text-xs sm:text-sm font-medium transition-colors">
                     <span class="flex items-center gap-3">
                         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
                         <span>Kategori Masalah</span>
                     </span>
-                    <span class="px-2 py-0.5 rounded-md bg-brand-subtle text-[11px] font-semibold text-brand-secondary">5</span>
+                    <span class="px-2 py-0.5 rounded-md bg-brand-subtle text-[11px] font-semibold text-brand-secondary">{{ $summary['total_categories'] }}</span>
                 </a>
                 <a href="/relawan/tiket" class="flex items-center justify-between gap-2 min-h-[44px] px-3 rounded-xl text-brand-secondary hover:bg-brand-subtle hover:text-brand-dark text-xs sm:text-sm font-medium transition-colors">
                     <span class="flex items-center gap-3">
                         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                         <span>Tiket Relawan</span>
                     </span>
-                    <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 text-[11px] font-semibold">3</span>
+                    <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 text-[11px] font-semibold">{{ $summary['waiting_tickets'] }}</span>
                 </a>
                 <a href="#umpan-balik" class="sidebar-anchor flex items-center gap-3 min-h-[44px] px-3 rounded-xl text-brand-secondary hover:bg-brand-subtle hover:text-brand-dark text-xs sm:text-sm font-medium transition-colors">
                     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
