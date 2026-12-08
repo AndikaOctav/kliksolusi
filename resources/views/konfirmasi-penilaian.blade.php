@@ -56,8 +56,8 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased bg-brand-canvas text-brand-text overflow-x-hidden">
     @php
-        $guideTitle = trim((string) request('judul', 'Cara Mengubah Dokumen Word Menjadi PDF Tanpa Aplikasi Tambahan'));
-        $guideCategory = trim((string) request('kategori', 'Dokumen & Office'));
+        $guideTitle = $solution->title;
+        $guideCategory = $solution->category?->name ?? 'Dokumen & Office';
     @endphp
 
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:bg-brand-dark focus:text-white focus:rounded-lg focus:text-sm focus:font-semibold">
@@ -163,19 +163,20 @@
                 </p>
 
                 <div class="mt-4 space-y-4">
+                    @foreach ($relatedGuides as $rel)
                     <article class="bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-borderStrong transition-colors p-5 sm:p-6">
                         <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-brand-successBg text-brand-successText text-[11px] font-semibold">
-                            Dokumen &amp; Office
+                            {{ $rel->category?->name ?? 'Umum' }}
                         </span>
                         <h3 class="mt-3 text-base font-bold text-brand-dark">
-                            Cara Menggabungkan Beberapa Berkas PDF Menjadi Satu File Rapi
+                            {{ $rel->title }}
                         </h3>
                         <p class="mt-1.5 text-xs sm:text-sm text-brand-secondary leading-relaxed">
-                            Lanjutkan menyatukan dokumen Word yang baru saja Anda ubah ke PDF dengan berkas scan KTP atau ijazah lainnya secara mandiri.
+                            {{ $rel->problem_summary }}
                         </p>
                         <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <span class="text-xs text-brand-muted font-medium">Estimasi: 4 Menit &middot; Tingkat: Pemula</span>
-                            <a href="/panduan/gabung-file-pdf" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-brand-dark hover:bg-brand-darkHover text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors w-full sm:w-auto shrink-0">
+                            <span class="text-xs text-brand-muted font-medium">Estimasi: {{ $rel->estimated_minutes }} Menit &middot; Tingkat: {{ $rel->difficulty }}</span>
+                            <a href="{{ route('panduan.show', $rel->slug) }}" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-brand-dark hover:bg-brand-darkHover text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors w-full sm:w-auto shrink-0">
                                 <span>Buka Panduan Ini</span>
                                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -184,28 +185,7 @@
                             </a>
                         </div>
                     </article>
-
-                    <article class="bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-borderStrong transition-colors p-5 sm:p-6">
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-brand-successBg text-brand-successText text-[11px] font-semibold">
-                            Dokumen &amp; Office
-                        </span>
-                        <h3 class="mt-3 text-base font-bold text-brand-dark">
-                            Cara Memperkecil (Kompres) Ukuran PDF Agar Lolos Syarat Unggah
-                        </h3>
-                        <p class="mt-1.5 text-xs sm:text-sm text-brand-secondary leading-relaxed">
-                            Jika berkas PDF hasil konversi terlalu besar untuk diunggah di situs administrasi, gunakan cara mudah kompres ukuran file ini.
-                        </p>
-                        <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <span class="text-xs text-brand-muted font-medium">Estimasi: 3 Menit &middot; Tingkat: Pemula</span>
-                            <a href="/panduan/kompres-ukuran-pdf" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-brand-dark hover:bg-brand-darkHover text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors w-full sm:w-auto shrink-0">
-                                <span>Buka Panduan Ini</span>
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                    <polyline points="12 5 19 12 12 19"></polyline>
-                                </svg>
-                            </a>
-                        </div>
-                    </article>
+                    @endforeach
                 </div>
             </section>
 

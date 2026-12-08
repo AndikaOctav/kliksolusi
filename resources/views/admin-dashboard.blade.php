@@ -128,17 +128,20 @@
             <div class="flex items-center gap-2.5 min-w-0">
                 <span class="w-9 h-9 rounded-full bg-brand-dark text-white text-xs font-bold inline-flex items-center justify-center shrink-0" aria-hidden="true">AD</span>
                 <div class="min-w-0">
-                    <p class="text-xs font-bold text-brand-dark truncate">Admin Pengelola</p>
-                    <p class="text-[11px] text-brand-muted truncate">Portal Internal</p>
+                    <p class="text-xs font-bold text-brand-dark truncate">{{ auth()->user()?->name ?? 'Admin Pengelola' }}</p>
+                    <p class="text-[11px] text-brand-muted truncate">{{ auth()->user()?->email ?? 'Portal Internal' }}</p>
                 </div>
             </div>
-            <a href="/portal-login" class="w-9 h-9 rounded-lg hover:bg-brand-subtle text-brand-secondary hover:text-brand-dark inline-flex items-center justify-center shrink-0" aria-label="Keluar ke halaman login portal" title="Keluar">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                    <polyline points="16 17 21 12 16 7"></polyline>
-                    <line x1="21" y1="12" x2="9" y2="12"></line>
-                </svg>
-            </a>
+            <form method="POST" action="{{ route('portal-logout') }}">
+                @csrf
+                <button type="submit" class="w-9 h-9 rounded-lg hover:bg-brand-subtle text-brand-secondary hover:text-brand-dark inline-flex items-center justify-center shrink-0" aria-label="Keluar dari portal" title="Keluar">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                </button>
+            </form>
         </div>
     </aside>
 
@@ -184,9 +187,8 @@
                     <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-successBg text-brand-successText text-xs font-semibold">
                         Data Contoh (Pratinjau)
                     </span>
-                    <button
-                        type="button"
-                        id="download-report-btn"
+                    <a
+                        href="{{ route('admin.laporan.csv', ['q' => $tableQuery]) }}"
                         class="min-h-[40px] px-3.5 py-2 rounded-xl bg-brand-dark hover:bg-brand-darkHover text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                     >
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -195,7 +197,7 @@
                             <line x1="12" y1="15" x2="12" y2="3"></line>
                         </svg>
                         <span>Unduh CSV</span>
-                    </button>
+                    </a>
                 </div>
             </div>
         </header>
@@ -207,29 +209,29 @@
             </p>
 
             <!-- KPI SUMMARY ROW -->
-            <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" aria-label="Ringkasan metrik contoh">
+            <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" aria-label="Ringkasan metrik sistem">
                 <div class="bg-brand-surface rounded-2xl border border-brand-border p-4 sm:p-5">
-                    <p class="text-xs font-medium text-brand-muted">Total Pengunjung [DATA CONTOH]</p>
-                    <p class="mt-2 text-2xl font-extrabold text-brand-dark">12.480</p>
-                    <p class="mt-1 text-xs font-semibold text-brand-successText">Periode pratinjau</p>
+                    <p class="text-xs font-medium text-brand-muted">Total Pembacaan Panduan</p>
+                    <p class="mt-2 text-2xl font-extrabold text-brand-dark">{{ number_format($summary['total_views'], 0, ',', '.') }}</p>
+                    <p class="mt-1 text-xs font-semibold text-brand-successText">Tercatat di basis data</p>
                 </div>
 
                 <div class="bg-brand-surface rounded-2xl border border-brand-border p-4 sm:p-5">
                     <p class="text-xs font-medium text-brand-muted">Panduan Aktif di Katalog</p>
-                    <p class="mt-2 text-2xl font-extrabold text-brand-dark">9 Panduan</p>
-                    <p class="mt-1 text-xs text-brand-muted">5 Kategori tersedia</p>
+                    <p class="mt-2 text-2xl font-extrabold text-brand-dark">{{ $summary['total_guides'] }} Panduan</p>
+                    <p class="mt-1 text-xs text-brand-muted">{{ $summary['total_categories'] }} Kategori aktif</p>
                 </div>
 
                 <div class="bg-brand-surface rounded-2xl border border-brand-border p-4 sm:p-5">
-                    <p class="text-xs font-medium text-brand-muted">Rasio Solusi Berhasil [DATA CONTOH]</p>
-                    <p class="mt-2 text-2xl font-extrabold text-brand-dark">94,5%</p>
-                    <p class="mt-1 text-xs text-brand-muted">Contoh umpan balik</p>
+                    <p class="text-xs font-medium text-brand-muted">Rasio Solusi Berhasil</p>
+                    <p class="mt-2 text-2xl font-extrabold text-brand-dark">{{ number_format($summary['helpful_ratio'], 1, ',', '.') }}%</p>
+                    <p class="mt-1 text-xs text-brand-muted">Dari {{ number_format($summary['total_votes'], 0, ',', '.') }} penilaian</p>
                 </div>
 
                 <div class="bg-brand-surface rounded-2xl border border-brand-border p-4 sm:p-5">
                     <p class="text-xs font-medium text-brand-muted">Antrean Pertanyaan Relawan</p>
-                    <p class="mt-2 text-2xl font-extrabold text-brand-dark">3 Tiket</p>
-                    <a href="/relawan/tiket" class="mt-1 inline-block text-xs font-semibold text-brand-infoText hover:underline underline-offset-4">
+                    <p class="mt-2 text-2xl font-extrabold text-brand-dark">{{ $summary['waiting_tickets'] }} Tiket</p>
+                    <a href="{{ route('relawan.tiket') }}" class="mt-1 inline-block text-xs font-semibold text-brand-infoText hover:underline underline-offset-4">
                         Buka Panel Relawan &rarr;
                     </a>
                 </div>
@@ -242,49 +244,60 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                         <div>
                             <h2 id="heading-topics" class="text-sm sm:text-base font-bold text-brand-dark">
-                                Topik Permasalahan Terbanyak [DATA CONTOH]
+                                Topik Permasalahan Terbanyak
                             </h2>
-                            <p class="text-xs text-brand-muted">Distribusi pencarian pengunjung berdasarkan topik panduan.</p>
+                            <p class="text-xs text-brand-muted">Berdasarkan log pencarian &amp; pembacaan panduan.</p>
                         </div>
-                        <label for="period-select" class="sr-only">Pilih periode laporan</label>
-                        <select id="period-select" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-brand-canvas border border-brand-border text-xs font-semibold text-brand-dark focus:border-brand-dark focus:outline-none">
-                            <option value="7d">7 Hari Terakhir</option>
-                            <option value="30d">30 Hari Terakhir</option>
-                        </select>
+                        <form method="GET" action="{{ route('admin.dashboard') }}">
+                            <label for="period-select" class="sr-only">Pilih periode laporan</label>
+                            <select id="period-select" name="periode" onchange="this.form.submit()" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-brand-canvas border border-brand-border text-xs font-semibold text-brand-dark focus:border-brand-dark focus:outline-none">
+                                <option value="7d" @selected($period === '7d')>7 Hari Terakhir</option>
+                                <option value="30d" @selected($period === '30d')>30 Hari Terakhir</option>
+                            </select>
+                        </form>
                     </div>
 
-                    <div id="topics-bars" class="space-y-4"></div>
+                    <div class="space-y-4">
+                        @foreach ($topics as $topic)
+                            <div>
+                                <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+                                    <span class="font-semibold text-brand-dark">{{ $topic['label'] }}</span>
+                                    <span class="font-bold text-brand-dark shrink-0">{{ number_format($topic['count'], 0, ',', '.') }} {{ $topic['unit'] }}</span>
+                                </div>
+                                <div class="w-full h-2.5 rounded-full bg-brand-subtle overflow-hidden">
+                                    <div class="h-full rounded-full bg-blue-600" style="width: {{ $topic['percent'] }}%"></div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
                 </section>
 
                 <!-- Feedback Feed -->
                 <section id="umpan-balik" class="xl:col-span-5 bg-brand-surface rounded-2xl border border-brand-border p-5 sm:p-6" aria-labelledby="heading-feedback-feed">
                     <h2 id="heading-feedback-feed" class="text-sm sm:text-base font-bold text-brand-dark">
-                        Contoh Umpan Balik Pengguna
+                        Umpan Balik Pengguna Terbaru
                     </h2>
-                    <p class="text-xs text-brand-muted mb-4">Tampilan respon anonim dari halaman detail panduan.</p>
+                    <p class="text-xs text-brand-muted mb-4">Respon langsung dari halaman detail panduan.</p>
 
                     <div class="space-y-3">
-                        <article class="rounded-xl bg-brand-canvas border border-brand-border p-3.5">
-                            <div class="flex items-center justify-between gap-2 text-xs">
-                                <span class="px-2 py-0.5 rounded-md bg-brand-successBg text-brand-successText font-semibold">Berhasil</span>
-                                <span class="text-brand-muted">Contoh masukan</span>
-                            </div>
-                            <p class="mt-2 text-xs text-brand-dark leading-relaxed">
-                                &ldquo;Langkah ubah Word ke PDF mudah diikuti tanpa perlu pasang aplikasi tambahan.&rdquo;
-                            </p>
-                            <p class="mt-1.5 text-[11px] text-brand-muted">Oleh: Pengunjung Anonim (Contoh)</p>
-                        </article>
-
-                        <article class="rounded-xl bg-brand-canvas border border-brand-border p-3.5">
-                            <div class="flex items-center justify-between gap-2 text-xs">
-                                <span class="px-2 py-0.5 rounded-md bg-brand-successBg text-brand-successText font-semibold">Berhasil</span>
-                                <span class="text-brand-muted">Contoh masukan</span>
-                            </div>
-                            <p class="mt-2 text-xs text-brand-dark leading-relaxed">
-                                &ldquo;Panduan membersihkan folder sampah di galeri langsung membuat memori HP lebih lega.&rdquo;
-                            </p>
-                            <p class="mt-1.5 text-[11px] text-brand-muted">Oleh: Pengunjung Anonim (Contoh)</p>
-                        </article>
+                        @forelse ($feedbacks as $fb)
+                            <article class="rounded-xl bg-brand-canvas border border-brand-border p-3.5">
+                                <div class="flex items-center justify-between gap-2 text-xs">
+                                    <span class="px-2 py-0.5 rounded-md {{ $fb->is_helpful ? 'bg-brand-successBg text-brand-successText' : 'bg-amber-50 text-amber-800' }} font-semibold">
+                                        {{ $fb->is_helpful ? 'Membantu' : 'Perlu Perbaikan' }}
+                                    </span>
+                                    <span class="text-brand-muted">{{ $fb->created_at->diffForHumans() }}</span>
+                                </div>
+                                <p class="mt-2 text-xs text-brand-dark leading-relaxed">
+                                    {{ $fb->note ?: 'Pengguna memberikan penilaian tanpa catatan tambahan.' }}
+                                </p>
+                                <p class="mt-1.5 text-[11px] text-brand-muted">
+                                    Panduan: {{ $fb->solution?->title ?? '-' }}
+                                </p>
+                            </article>
+                        @empty
+                            <p class="text-xs text-brand-muted py-4">Belum ada umpan balik yang dikirimkan.</p>
+                        @endforelse
                     </div>
                 </section>
             </div>
@@ -321,51 +334,17 @@
                             </tr>
                         </thead>
                         <tbody id="admin-guides-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
-                            <tr data-table-row>
-                                <td class="py-3.5 pr-4 font-bold text-brand-dark">
-                                    <a href="/panduan/ubah-dokumen-word-ke-pdf" class="hover:underline underline-offset-4">Cara Mengubah Dokumen Word Menjadi PDF</a>
-                                </td>
-                                <td class="py-3.5 px-3 text-brand-secondary">Dokumen &amp; Office</td>
-                                <td class="py-3.5 px-3 font-semibold text-brand-dark">6.420 x</td>
-                                <td class="py-3.5 px-3 text-brand-secondary">3 Menit</td>
-                                <td class="py-3.5 pl-3"><span class="px-2.5 py-1 rounded-md bg-brand-successBg text-brand-successText text-xs font-semibold">Aktif</span></td>
-                            </tr>
-                            <tr data-table-row>
-                                <td class="py-3.5 pr-4 font-bold text-brand-dark">
-                                    <a href="/panduan/mengatasi-memori-hp-penuh" class="hover:underline underline-offset-4">Mengatasi Memori HP Penuh Terus</a>
-                                </td>
-                                <td class="py-3.5 px-3 text-brand-secondary">Perangkat &amp; HP</td>
-                                <td class="py-3.5 px-3 font-semibold text-brand-dark">5.810 x</td>
-                                <td class="py-3.5 px-3 text-brand-secondary">4 Menit</td>
-                                <td class="py-3.5 pl-3"><span class="px-2.5 py-1 rounded-md bg-brand-successBg text-brand-successText text-xs font-semibold">Aktif</span></td>
-                            </tr>
-                            <tr data-table-row>
-                                <td class="py-3.5 pr-4 font-bold text-brand-dark">
-                                    <a href="/panduan/kirim-berkas-email-besar" class="hover:underline underline-offset-4">Langkah Aman Kirim File Besar (&gt;25 MB)</a>
-                                </td>
-                                <td class="py-3.5 px-3 text-brand-secondary">Komunikasi &amp; Email</td>
-                                <td class="py-3.5 px-3 font-semibold text-brand-dark">4.290 x</td>
-                                <td class="py-3.5 px-3 text-brand-secondary">3 Menit</td>
-                                <td class="py-3.5 pl-3"><span class="px-2.5 py-1 rounded-md bg-brand-successBg text-brand-successText text-xs font-semibold">Aktif</span></td>
-                            </tr>
-                            <tr data-table-row>
-                                <td class="py-3.5 pr-4 font-bold text-brand-dark">
-                                    <a href="/panduan/membuat-kuesioner-google-forms" class="hover:underline underline-offset-4">Membuat Formulir Pendaftaran Google Forms</a>
-                                </td>
-                                <td class="py-3.5 px-3 text-brand-secondary">Penyimpanan &amp; Cloud</td>
-                                <td class="py-3.5 px-3 font-semibold text-brand-dark">3.120 x</td>
-                                <td class="py-3.5 px-3 text-brand-secondary">5 Menit</td>
-                                <td class="py-3.5 pl-3"><span class="px-2.5 py-1 rounded-md bg-brand-successBg text-brand-successText text-xs font-semibold">Aktif</span></td>
-                            </tr>
-                            <tr data-table-row>
-                                <td class="py-3.5 pr-4 font-bold text-brand-dark">
-                                    <a href="/panduan/antrean-paspor-m-paspor" class="hover:underline underline-offset-4">Panduan Layanan Antrean Paspor via M-Paspor</a>
-                                </td>
-                                <td class="py-3.5 px-3 text-brand-secondary">Layanan Publik Digital</td>
-                                <td class="py-3.5 px-3 font-semibold text-brand-dark">2.450 x</td>
-                                <td class="py-3.5 px-3 text-brand-secondary">6 Menit</td>
-                                <td class="py-3.5 pl-3"><span class="px-2.5 py-1 rounded-md bg-brand-successBg text-brand-successText text-xs font-semibold">Aktif</span></td>
-                            </tr>
+                            @foreach ($guides as $guideItem)
+                                <tr data-table-row>
+                                    <td class="py-3.5 pr-4 font-bold text-brand-dark">
+                                        <a href="{{ route('panduan.show', $guideItem->slug) }}" class="hover:underline underline-offset-4">{{ $guideItem->title }}</a>
+                                    </td>
+                                    <td class="py-3.5 px-3 text-brand-secondary">{{ $guideItem->category?->name ?? '-' }}</td>
+                                    <td class="py-3.5 px-3 font-semibold text-brand-dark">{{ number_format($guideItem->view_count, 0, ',', '.') }} x</td>
+                                    <td class="py-3.5 px-3 text-brand-secondary">{{ $guideItem->estimated_minutes }} Menit</td>
+                                    <td class="py-3.5 pl-3"><span class="px-2.5 py-1 rounded-md bg-brand-successBg text-brand-successText text-xs font-semibold">Aktif</span></td>
+                                </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>

@@ -113,30 +113,22 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- TAB SWITCHER -->
             <div class="flex flex-wrap items-center gap-2 mb-6" role="tablist" aria-label="Menu Tanya Relawan">
-                <button
-                    type="button"
-                    role="tab"
-                    id="tab-btn-kirim"
-                    aria-selected="true"
-                    aria-controls="panel-kirim"
-                    class="min-h-[44px] px-4 py-2 rounded-xl bg-brand-dark text-white text-xs sm:text-sm font-semibold transition-colors"
+                <a
+                    href="{{ route('tanya-relawan', ['tab' => 'kirim']) }}"
+                    class="min-h-[44px] px-4 py-2 rounded-xl {{ $activeTab === 'kirim' ? 'bg-brand-dark text-white' : 'bg-brand-subtle text-brand-secondary hover:text-brand-dark' }} text-xs sm:text-sm font-semibold inline-flex items-center transition-colors"
                 >
                     Ajukan Pertanyaan Baru
-                </button>
-                <button
-                    type="button"
-                    role="tab"
-                    id="tab-btn-cek"
-                    aria-selected="false"
-                    aria-controls="panel-cek"
-                    class="min-h-[44px] px-4 py-2 rounded-xl bg-brand-subtle text-brand-secondary hover:text-brand-dark text-xs sm:text-sm font-semibold transition-colors"
+                </a>
+                <a
+                    href="{{ route('tanya-relawan', ['tab' => 'cek']) }}"
+                    class="min-h-[44px] px-4 py-2 rounded-xl {{ $activeTab === 'cek' ? 'bg-brand-dark text-white' : 'bg-brand-subtle text-brand-secondary hover:text-brand-dark' }} text-xs sm:text-sm font-semibold inline-flex items-center transition-colors"
                 >
                     Cek Status Tiket
-                </button>
+                </a>
             </div>
 
             <!-- PANEL 1: AJUKAN PERTANYAAN BARU -->
-            <section id="panel-kirim" role="tabpanel" aria-labelledby="tab-btn-kirim">
+            <section id="panel-kirim" class="{{ $activeTab === 'kirim' ? '' : 'hidden' }}">
                 <div class="mb-6">
                     <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-dark">
                         Kirim Pertanyaan Baru ke Relawan Digital
@@ -148,7 +140,8 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                     <!-- FORM COLUMN -->
-                    <form id="question-form" class="lg:col-span-8 bg-brand-surface rounded-2xl border border-brand-border p-5 sm:p-7 space-y-5" novalidate>
+                    <form id="question-form" action="{{ route('tanya-relawan.store') }}" method="POST" enctype="multipart/form-data" class="lg:col-span-8 bg-brand-surface rounded-2xl border border-brand-border p-5 sm:p-7 space-y-5" novalidate>
+                        @csrf
                         <div>
                             <label for="nama" class="block text-xs sm:text-sm font-bold text-brand-dark mb-1.5">
                                 Nama Panggilan <span class="text-red-700" aria-hidden="true">*</span>
@@ -157,11 +150,13 @@
                                 type="text"
                                 id="nama"
                                 name="nama"
+                                value="{{ old('nama') }}"
                                 required
                                 placeholder="Contoh: Pak Joko atau Ibu Sari"
                                 class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-brand-canvas border border-brand-border text-sm text-brand-dark placeholder-brand-muted focus:border-brand-dark focus:bg-brand-surface focus:outline-none"
                             >
                             <p id="err-nama" class="hidden mt-1.5 text-xs text-red-700 font-medium" role="alert">Nama panggilan wajib diisi.</p>
+                            @error('nama')<p class="mt-1.5 text-xs text-red-700 font-medium" role="alert">{{ $message }}</p>@enderror
                         </div>
 
                         <div>
@@ -174,12 +169,11 @@
                                 required
                                 class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-brand-canvas border border-brand-border text-sm text-brand-dark focus:border-brand-dark focus:bg-brand-surface focus:outline-none"
                             >
-                                <option value="Perangkat & HP (Android/iOS)">Perangkat &amp; HP (Android/iOS)</option>
-                                <option value="Dokumen & Office">Dokumen &amp; Office</option>
-                                <option value="Penyimpanan & Cloud">Penyimpanan &amp; Cloud</option>
-                                <option value="Komunikasi & Email">Komunikasi &amp; Email</option>
-                                <option value="Layanan Publik Digital">Layanan Publik Digital</option>
+                                @foreach ($categories as $cat)
+                                    <option value="{{ $cat->id }}" @selected(old('kategori') == $cat->id)>{{ $cat->name }}</option>
+                                @endforeach
                             </select>
+                            @error('kategori')<p class="mt-1.5 text-xs text-red-700 font-medium" role="alert">{{ $message }}</p>@enderror
                         </div>
 
                         <div>
@@ -190,11 +184,13 @@
                                 type="text"
                                 id="judul"
                                 name="judul"
+                                value="{{ old('judul', $prefillTitle) }}"
                                 required
                                 placeholder="Contoh: Memori HP penuh terus padahal galeri foto sudah dihapus"
                                 class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-brand-canvas border border-brand-border text-sm text-brand-dark placeholder-brand-muted focus:border-brand-dark focus:bg-brand-surface focus:outline-none"
                             >
                             <p id="err-judul" class="hidden mt-1.5 text-xs text-red-700 font-medium" role="alert">Judul kendala wajib diisi.</p>
+                            @error('judul')<p class="mt-1.5 text-xs text-red-700 font-medium" role="alert">{{ $message }}</p>@enderror
                         </div>
 
                         <div>
@@ -208,8 +204,9 @@
                                 required
                                 placeholder="Tuliskan merek perangkat, langkah yang sudah dicoba, dan pesan error yang muncul..."
                                 class="w-full px-3.5 py-2.5 rounded-xl bg-brand-canvas border border-brand-border text-sm text-brand-dark placeholder-brand-muted focus:border-brand-dark focus:bg-brand-surface focus:outline-none leading-relaxed"
-                            ></textarea>
+                            >{{ old('detail') }}</textarea>
                             <p id="err-detail" class="hidden mt-1.5 text-xs text-red-700 font-medium" role="alert">Ceritakan detail kendala Anda minimal 10 karakter.</p>
+                            @error('detail')<p class="mt-1.5 text-xs text-red-700 font-medium" role="alert">{{ $message }}</p>@enderror
                         </div>
 
                         <div>
@@ -297,8 +294,8 @@
             </section>
 
             <!-- PANEL 2: CEK STATUS TIKET -->
-            <section id="panel-cek" role="tabpanel" aria-labelledby="tab-btn-cek" class="hidden">
-                <div class="max-w-2xl">
+            <section id="panel-cek" class="{{ $activeTab === 'cek' ? '' : 'hidden' }}">
+                <div class="max-w-3xl">
                     <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-dark">
                         Cek Status &amp; Jawaban Tiket
                     </h1>
@@ -306,7 +303,8 @@
                         Masukkan kode tiket konsultasi Anda (misal contoh tiket: <code class="px-1.5 py-0.5 rounded bg-brand-subtle text-brand-dark font-semibold">KS-2026-849</code>) untuk melihat status terbaru.
                     </p>
 
-                    <form id="track-form" class="mt-6 bg-brand-surface rounded-2xl border border-brand-border p-5 sm:p-6" novalidate>
+                    <form id="track-form" action="{{ route('tanya-relawan') }}" method="GET" class="mt-6 bg-brand-surface rounded-2xl border border-brand-border p-5 sm:p-6" novalidate>
+                        <input type="hidden" name="tab" value="cek">
                         <label for="kode-tiket-input" class="block text-xs sm:text-sm font-bold text-brand-dark mb-2">
                             Kode Tiket Konsultasi
                         </label>
@@ -314,6 +312,8 @@
                             <input
                                 type="text"
                                 id="kode-tiket-input"
+                                name="kode"
+                                value="{{ $ticketCode }}"
                                 placeholder="Masukkan kode tiket (contoh: KS-2026-849)"
                                 class="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl bg-brand-canvas border border-brand-border text-sm text-brand-dark uppercase placeholder:normal-case placeholder-brand-muted focus:border-brand-dark focus:bg-brand-surface focus:outline-none"
                             >
@@ -321,94 +321,110 @@
                                 type="submit"
                                 class="min-h-[44px] px-6 py-2.5 rounded-xl bg-brand-dark hover:bg-brand-darkHover text-white text-sm font-semibold shrink-0 transition-colors"
                             >
-                                Periksa Status
+                                Cek Status
                             </button>
                         </div>
                         <p id="track-error" class="hidden mt-2 text-xs text-red-700 font-medium" role="alert"></p>
                     </form>
 
-                    <!-- Track Loading -->
-                    <div id="track-loading" class="hidden mt-4 p-6 rounded-2xl bg-brand-surface border border-brand-border text-center text-sm text-brand-secondary" role="status" aria-live="polite">
-                        Memeriksa status tiket...
-                    </div>
-
-                    <!-- Track Result -->
-                    <div id="track-result" class="hidden mt-4 p-5 sm:p-6 rounded-2xl bg-brand-surface border border-brand-border space-y-5">
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
-                            <p id="track-res-meta" class="text-xs font-medium text-brand-muted"></p>
-                            <span id="track-res-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-successBg text-brand-successText text-xs font-semibold"></span>
-                        </div>
-
-                        <!-- User Question Box -->
-                        <div class="rounded-xl bg-brand-subtle p-4">
-                            <p id="track-res-author" class="text-xs text-brand-muted font-medium"></p>
-                            <h2 id="track-res-title" class="mt-1 text-sm sm:text-base font-bold text-brand-dark"></h2>
-                            <p id="track-res-question" class="mt-1.5 text-xs sm:text-sm text-brand-secondary leading-relaxed"></p>
-                        </div>
-
-                        <!-- Volunteer Reply Card (shown when answered) -->
-                        <div id="track-reply-box" class="hidden rounded-xl border border-brand-border p-4 sm:p-5 space-y-4">
-                            <div class="flex items-center gap-3">
-                                <span class="w-10 h-10 rounded-full bg-brand-subtle border border-brand-border text-brand-dark text-xs font-bold inline-flex items-center justify-center shrink-0" aria-hidden="true">
-                                    RP
-                                </span>
-                                <div class="min-w-0">
-                                    <p id="track-reply-name" class="text-sm font-bold text-brand-dark"></p>
-                                    <p id="track-reply-role" class="text-xs text-brand-muted"></p>
-                                </div>
-                            </div>
-
-                            <div id="track-reply-body" class="text-xs sm:text-sm text-brand-dark leading-relaxed space-y-2.5"></div>
-
-                            <figure class="rounded-xl bg-brand-subtle border border-brand-border p-6 flex flex-col items-center justify-center text-center">
-                                <svg class="w-6 h-6 text-brand-muted mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                                    <polyline points="21 15 16 10 5 21"></polyline>
-                                </svg>
-                                <figcaption class="text-xs text-brand-secondary font-medium">
-                                    Ilustrasi Tangkapan Layar: Letak Menu &lsquo;Sampah&rsquo; (Trash) pada Aplikasi Galeri
-                                </figcaption>
-                            </figure>
-
-                            <p id="track-reply-closing" class="text-xs sm:text-sm font-medium text-brand-successText"></p>
-
-                            <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <button
-                                    type="button"
-                                    id="mark-resolved-btn"
-                                    class="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#047857] hover:bg-[#065F46] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
-                                >
-                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <polyline points="20 6 9 17 4 12"></polyline>
-                                    </svg>
-                                    <span>Solusi Berhasil Membantu (Tandai Selesai)</span>
-                                </button>
-                                <button
-                                    type="button"
-                                    id="followup-btn"
-                                    class="min-h-[44px] px-4 py-2.5 rounded-xl border border-brand-borderStrong bg-brand-surface hover:bg-brand-subtle text-brand-dark text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
-                                >
-                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                                        <polyline points="22,6 12,13 2,6"></polyline>
-                                    </svg>
-                                    <span>Tanya Lanjutan ke Relawan</span>
-                                </button>
-                            </div>
-                            <p id="resolved-feedback" class="hidden text-xs font-semibold text-brand-successText" role="status" aria-live="polite"></p>
-                        </div>
-
-                        <p id="track-waiting-note" class="hidden text-xs sm:text-sm text-brand-secondary leading-relaxed"></p>
-                    </div>
-
-                    <!-- Track Empty -->
-                    <div id="track-empty" class="hidden mt-4 p-6 rounded-2xl bg-brand-surface border border-brand-border text-center">
-                        <p class="text-sm font-bold text-brand-dark">Kode tiket tidak ditemukan</p>
-                        <p class="mt-1 text-xs sm:text-sm text-brand-secondary">
-                            Pastikan penulisan kode tiket sudah benar (format: KS-2026-XXX) atau ajukan pertanyaan baru.
+                    @if (session('resolved_notice'))
+                        <p class="mt-4 p-3.5 rounded-xl bg-brand-successBg border border-brand-successBorder text-xs sm:text-sm font-semibold text-brand-successText" role="status">
+                            {{ session('resolved_notice') }}
                         </p>
-                    </div>
+                    @endif
+
+                    @if ($trackedTicket)
+                        <div class="mt-4 p-5 sm:p-6 rounded-2xl bg-brand-surface border border-brand-border space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                                <p class="text-xs font-medium text-brand-muted">
+                                    #{{ $trackedTicket->ticket_number }} &middot; {{ $trackedTicket->created_at->diffForHumans() }}
+                                </p>
+                                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-successBg text-brand-successText text-xs font-semibold">
+                                    @if ($trackedTicket->status === 'selesai')
+                                        Selesai &middot; Teratasi
+                                    @elseif ($trackedTicket->status === 'dijawab')
+                                        Sudah Dijawab oleh Relawan
+                                    @elseif ($trackedTicket->status === 'diproses')
+                                        Sedang Diproses Relawan
+                                    @else
+                                        Menunggu Jawaban Relawan
+                                    @endif
+                                </span>
+                            </div>
+
+                            <div class="rounded-xl bg-brand-subtle p-4">
+                                <p class="text-xs text-brand-muted font-medium">
+                                    Pertanyaan oleh: {{ $trackedTicket->requester_name }} (Kategori: {{ $trackedTicket->category?->name ?? 'Umum' }})
+                                </p>
+                                <h2 class="mt-1 text-sm sm:text-base font-bold text-brand-dark">
+                                    &ldquo;{{ $trackedTicket->title }}&rdquo;
+                                </h2>
+                                <p class="mt-1.5 text-xs sm:text-sm text-brand-secondary leading-relaxed">
+                                    {{ $trackedTicket->description }}
+                                </p>
+                            </div>
+
+                            @if ($trackedTicket->replies->isNotEmpty())
+                                @php $latestReply = $trackedTicket->replies->first(); @endphp
+                                <div class="rounded-xl border border-brand-border p-4 sm:p-5 space-y-4">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-10 h-10 rounded-full bg-brand-subtle border border-brand-border text-brand-dark text-xs font-bold inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                                            {{ strtoupper(mb_substr($latestReply->sender_name, 0, 2)) }}
+                                        </span>
+                                        <div class="min-w-0">
+                                            <p class="text-sm font-bold text-brand-dark">{{ $latestReply->sender_name }}</p>
+                                            <p class="text-xs text-brand-muted">{{ $latestReply->sender_role_label }} &middot; {{ $latestReply->created_at->diffForHumans() }}</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="text-xs sm:text-sm text-brand-dark leading-relaxed whitespace-pre-line">{{ $latestReply->message }}</div>
+
+                                    @if ($latestReply->attachment_caption)
+                                        <figure class="rounded-xl bg-brand-subtle border border-brand-border p-5 flex flex-col items-center justify-center text-center">
+                                            <svg class="w-6 h-6 text-brand-muted mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                                <polyline points="21 15 16 10 5 21"></polyline>
+                                            </svg>
+                                            <figcaption class="text-xs text-brand-secondary font-medium">
+                                                {{ $latestReply->attachment_caption }}
+                                            </figcaption>
+                                        </figure>
+                                    @endif
+
+                                    <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        @if ($trackedTicket->status !== 'selesai')
+                                            <form action="{{ route('tiket.resolve', $trackedTicket->ticket_number) }}" method="POST">
+                                                @csrf
+                                                <button type="submit" class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#047857] hover:bg-[#065F46] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors">
+                                                    <span>Solusi Berhasil Membantu (Tandai Selesai)</span>
+                                                </button>
+                                            </form>
+                                        @else
+                                            <span class="min-h-[44px] px-4 py-2.5 rounded-xl bg-brand-successBg text-brand-successText text-xs sm:text-sm font-semibold inline-flex items-center justify-center">
+                                                Tiket Sudah Ditandai Selesai
+                                            </span>
+                                        @endif
+
+                                        <a href="{{ route('tanya-relawan', ['tab' => 'kirim', 'judul' => 'Lanjutan Tiket ' . $trackedTicket->ticket_number]) }}" class="min-h-[44px] px-4 py-2.5 rounded-xl border border-brand-borderStrong bg-brand-surface hover:bg-brand-subtle text-brand-dark text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors">
+                                            <span>Tanya Lanjutan ke Relawan</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            @else
+                                <p class="text-xs sm:text-sm text-brand-secondary leading-relaxed">
+                                    Pertanyaan Anda telah masuk ke antrean dan akan ditangani oleh relawan digital pada jam operasional (08.00 - 21.00 WIB).
+                                </p>
+                            @endif
+                        </div>
+                    @elseif ($ticketCode !== '')
+                        <div class="mt-4 p-6 rounded-2xl bg-brand-surface border border-brand-border text-center">
+                            <p class="text-sm font-bold text-brand-dark">Kode tiket &ldquo;{{ strtoupper($ticketCode) }}&rdquo; tidak ditemukan</p>
+                            <p class="mt-1 text-xs sm:text-sm text-brand-secondary">
+                                Pastikan penulisan kode tiket sudah benar (format: KS-2026-XXX) atau ajukan pertanyaan baru.
+                            </p>
+                        </div>
+                    @endif
                 </div>
             </section>
         </div>
@@ -461,60 +477,14 @@
                 setMobileMenu(mobileMenuBtn.getAttribute('aria-expanded') !== 'true');
             });
 
-            // Tabs
-            const tabKirim = document.getElementById('tab-btn-kirim');
-            const tabCek = document.getElementById('tab-btn-cek');
-            const panelKirim = document.getElementById('panel-kirim');
-            const panelCek = document.getElementById('panel-cek');
-
-            function switchTab(mode) {
-                const isKirim = mode === 'kirim';
-                tabKirim.setAttribute('aria-selected', String(isKirim));
-                tabCek.setAttribute('aria-selected', String(!isKirim));
-                panelKirim.classList.toggle('hidden', !isKirim);
-                panelCek.classList.toggle('hidden', isKirim);
-
-                tabKirim.className = isKirim
-                    ? 'min-h-[44px] px-4 py-2 rounded-xl bg-brand-dark text-white text-xs sm:text-sm font-semibold transition-colors'
-                    : 'min-h-[44px] px-4 py-2 rounded-xl bg-brand-subtle text-brand-secondary hover:text-brand-dark text-xs sm:text-sm font-semibold transition-colors';
-                tabCek.className = !isKirim
-                    ? 'min-h-[44px] px-4 py-2 rounded-xl bg-brand-dark text-white text-xs sm:text-sm font-semibold transition-colors'
-                    : 'min-h-[44px] px-4 py-2 rounded-xl bg-brand-subtle text-brand-secondary hover:text-brand-dark text-xs sm:text-sm font-semibold transition-colors';
-            }
-
-            tabKirim.addEventListener('click', function () { switchTab('kirim'); });
-            tabCek.addEventListener('click', function () { switchTab('cek'); });
-
-            // File upload validation
-            const fileInput = document.getElementById('screenshot');
-            const fileLabel = document.getElementById('file-label');
-            const errFile = document.getElementById('err-file');
-
-            fileInput.addEventListener('change', function () {
-                const file = fileInput.files && fileInput.files[0];
-                if (!file) return;
-                if (file.size > 5 * 1024 * 1024) {
-                    errFile.textContent = 'Ukuran berkas melebihi 5 MB. Pilih gambar yang lebih kecil.';
-                    errFile.classList.remove('hidden');
-                    fileInput.value = '';
-                    return;
-                }
-                errFile.classList.add('hidden');
-                fileLabel.textContent = 'Berkas dipilih: ' + file.name;
-            });
-
-            // Question Form Submit
+            // Question Form Submit (client-side pre-check before POST)
             const qForm = document.getElementById('question-form');
             const namaInput = document.getElementById('nama');
             const judulInput = document.getElementById('judul');
             const detailInput = document.getElementById('detail');
-            const kategoriSelect = document.getElementById('kategori');
-            const kontakInput = document.getElementById('kontak');
 
             qForm.addEventListener('submit', function (event) {
-                event.preventDefault();
                 let valid = true;
-
                 const namaVal = namaInput.value.trim();
                 const judulVal = judulInput.value.trim();
                 const detailVal = detailInput.value.trim();
@@ -528,118 +498,23 @@
                 document.getElementById('err-detail').classList.toggle('hidden', detailVal.length >= 10);
                 if (detailVal.length < 10) valid = false;
 
-                if (!valid) return;
-
-                const code = 'KS-2026-' + String(Math.floor(100 + Math.random() * 900));
-                const ticketData = {
-                    code: code,
-                    nama: namaVal,
-                    kategori: kategoriSelect.value,
-                    judul: judulVal,
-                    kontak: kontakInput.value.trim()
-                };
-
-                try {
-                    window.sessionStorage.setItem('kliksolusi_last_ticket', JSON.stringify(ticketData));
-                } catch (e) {}
-
-                window.location.href = '/tiket-berhasil?kode=' + encodeURIComponent(code);
+                if (!valid) {
+                    event.preventDefault();
+                }
             });
 
-            // Track Ticket
+            // Track Form pre-check before GET
             const trackForm = document.getElementById('track-form');
             const kodeInput = document.getElementById('kode-tiket-input');
             const trackError = document.getElementById('track-error');
-            const trackLoading = document.getElementById('track-loading');
-            const trackResult = document.getElementById('track-result');
-            const trackEmpty = document.getElementById('track-empty');
-
-            function lookupTicket(codeRaw) {
-                const code = codeRaw.trim().toUpperCase();
-                if (!code) {
-                    trackError.textContent = 'Masukkan kode tiket terlebih dahulu.';
-                    trackError.classList.remove('hidden');
-                    return;
-                }
-                trackError.classList.add('hidden');
-                trackResult.classList.add('hidden');
-                trackEmpty.classList.add('hidden');
-                trackLoading.classList.remove('hidden');
-
-                window.setTimeout(function () {
-                    trackLoading.classList.add('hidden');
-                    let saved = null;
-                    try {
-                        saved = JSON.parse(window.sessionStorage.getItem('kliksolusi_last_ticket') || 'null');
-                    } catch (e) {}
-
-                    if (saved && saved.code === code) {
-                        document.getElementById('track-res-meta').textContent = '#' + saved.code + ' · Baru saja dikirim';
-                        document.getElementById('track-res-badge').textContent = 'Menunggu Jawaban Relawan';
-                        document.getElementById('track-res-author').textContent = 'Pertanyaan oleh: ' + saved.nama + ' (Kategori: ' + saved.kategori + ')';
-                        document.getElementById('track-res-title').textContent = '"' + saved.judul + '"';
-                        document.getElementById('track-res-question').textContent = 'Tiket Anda telah masuk ke antrean konsultasi relawan digital.';
-                        document.getElementById('track-reply-box').classList.add('hidden');
-                        const waitingEl = document.getElementById('track-waiting-note');
-                        waitingEl.textContent = 'Relawan akan meninjau pertanyaan Anda pada jam operasional (08.00 - 21.00 WIB).';
-                        waitingEl.classList.remove('hidden');
-                        trackResult.classList.remove('hidden');
-                    } else if (code === 'KS-2026-849') {
-                        document.getElementById('track-res-meta').textContent = '#KS-2026-849 · Contoh Tiket Terjawab';
-                        document.getElementById('track-res-badge').textContent = 'Sudah Dijawab oleh Relawan';
-                        document.getElementById('track-res-author').textContent = 'Contoh Pertanyaan (Kategori: Perangkat & HP)';
-                        document.getElementById('track-res-title').textContent = '"Memori HP Samsung Penuh Terus Padahal Galeri Foto Sudah Dihapus"';
-                        document.getElementById('track-res-question').textContent = '"Saya sudah hapus foto galeri dan video kiriman WA, tetapi ruang penyimpanan tetap penuh. Mohon panduannya..."';
-                        document.getElementById('track-waiting-note').classList.add('hidden');
-
-                        const replyBox = document.getElementById('track-reply-box');
-                        document.getElementById('track-reply-name').textContent = 'Relawan Digital (Contoh Balasan)';
-                        document.getElementById('track-reply-role').textContent = 'Spesialisasi Android & Gadget';
-                        document.getElementById('track-reply-body').innerHTML =
-                            '<p>Pada HP Samsung Android, foto yang dihapus dari galeri tidak langsung hilang seketika, melainkan dipindahkan ke folder Sampah (Trash / Recycle Bin) selama 30 hari. Ikuti 4 langkah berikut:</p>' +
-                            '<ol class="list-decimal pl-5 space-y-1 font-medium">' +
-                            '<li>Buka aplikasi Galeri Foto di HP Samsung Anda.</li>' +
-                            '<li>Ketuk ikon Menu Garis Tiga (Menu) di pojok kanan bawah layar.</li>' +
-                            '<li>Pilih menu bergambar tempat sampah bertuliskan Sampah (Trash).</li>' +
-                            '<li>Ketuk tombol Kosongkan di pojok kanan atas, lalu konfirmasi penghapusan permanen.</li>' +
-                            '</ol>';
-                        document.getElementById('track-reply-closing').textContent = 'Setelah folder sampah dikosongkan, ruang penyimpanan HP akan langsung bertambah. Semoga membantu!';
-                        document.getElementById('resolved-feedback').classList.add('hidden');
-                        replyBox.classList.remove('hidden');
-                        trackResult.classList.remove('hidden');
-                    } else {
-                        trackEmpty.classList.remove('hidden');
-                    }
-                }, 150);
-            }
 
             trackForm.addEventListener('submit', function (event) {
-                event.preventDefault();
-                lookupTicket(kodeInput.value);
-            });
-
-            document.getElementById('mark-resolved-btn').addEventListener('click', function () {
-                document.getElementById('track-res-badge').textContent = 'Selesai · Teratasi';
-                const fb = document.getElementById('resolved-feedback');
-                fb.textContent = 'Terima kasih! Status tiket telah ditandai sebagai selesai.';
-                fb.classList.remove('hidden');
-            });
-
-            document.getElementById('followup-btn').addEventListener('click', function () {
-                switchTab('kirim');
-                judulInput.value = 'Lanjutan Tiket ' + (kodeInput.value.trim().toUpperCase() || 'KS-2026-849');
-                detailInput.focus();
-            });
-
-            // Handle URL params (?tab=cek&kode=...)
-            const params = new URLSearchParams(window.location.search);
-            if (params.get('tab') === 'cek') {
-                switchTab('cek');
-                if (params.get('kode')) {
-                    kodeInput.value = params.get('kode');
-                    lookupTicket(params.get('kode'));
+                if (!kodeInput.value.trim()) {
+                    event.preventDefault();
+                    trackError.textContent = 'Masukkan kode tiket terlebih dahulu.';
+                    trackError.classList.remove('hidden');
                 }
-            }
+            });
 
             // Portal Modal
             const portalTrigger = document.getElementById('portal-modal-trigger');

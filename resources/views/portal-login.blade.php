@@ -99,7 +99,11 @@
                 Khusus administrator dan relawan digital terdaftar KlikSolusi.
             </p>
 
-            <form id="portal-login-form" class="mt-6 space-y-4" novalidate>
+            <form id="portal-login-form" action="{{ route('portal-login.submit') }}" method="POST" class="mt-6 space-y-4" novalidate>
+                @csrf
+                @if (session('error'))
+                    <p class="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium" role="alert">{{ session('error') }}</p>
+                @endif
                 <div>
                     <label for="login-email" class="block text-xs sm:text-sm font-bold text-brand-dark mb-1.5">
                         Alamat Email Terdaftar <span class="text-red-700" aria-hidden="true">*</span>
@@ -113,6 +117,7 @@
                             type="email"
                             id="login-email"
                             name="email"
+                            value="{{ old('email') }}"
                             autocomplete="email"
                             required
                             placeholder="nama@kliksolusi.id"
@@ -120,6 +125,9 @@
                         >
                     </div>
                     <p id="err-email" class="hidden mt-1.5 text-xs text-red-700 font-medium" role="alert">Masukkan alamat email yang valid.</p>
+                    @error('email')
+                        <p class="mt-1.5 text-xs text-red-700 font-medium" role="alert">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <div>
@@ -244,7 +252,6 @@
             });
 
             form.addEventListener('submit', function (event) {
-                event.preventDefault();
                 const emailVal = emailInput.value.trim();
                 const passVal = passwordInput.value;
                 const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
@@ -254,13 +261,9 @@
                 errPassword.classList.toggle('hidden', passValid);
 
                 if (!emailValid || !passValid) {
+                    event.preventDefault();
                     loginNotice.classList.add('hidden');
-                    return;
                 }
-
-                loginNotice.textContent = 'Validasi formulir berhasil. Pilih ruang kerja pratinjau di bawah ini:';
-                loginNotice.classList.remove('hidden');
-                document.getElementById('portal-shortcuts').classList.remove('hidden');
             });
         })();
     </script>

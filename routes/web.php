@@ -1,71 +1,54 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Auth\PortalAuthController;
+use App\Http\Controllers\FeedbackController;
+use App\Http\Controllers\GuideController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\TicketController;
+use App\Http\Controllers\Volunteer\TicketWorkspaceController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Pengunjung Umum
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/tentang', [HomeController::class, 'about'])->name('tentang');
+Route::redirect('/tentang-kami', '/tentang');
 
-Route::get('/hasil-pencarian', function () {
-    return view('hasil-pencarian');
-})->name('hasil-pencarian');
-
+// Panduan & Pencarian
+Route::get('/hasil-pencarian', [GuideController::class, 'search'])->name('hasil-pencarian');
 Route::get('/cari', function () {
-    return redirect('/hasil-pencarian' . (request('q') ? '?q=' . urlencode(request('q')) : ''));
+    return redirect()->route('hasil-pencarian', request()->only('q'));
+});
+Route::get('/katalog', [GuideController::class, 'catalog'])->name('katalog');
+Route::get('/panduan-detail', [GuideController::class, 'show'])->name('panduan.detail');
+Route::get('/panduan/{slug?}', [GuideController::class, 'show'])->name('panduan.show');
+
+// Penilaian Panduan
+Route::post('/panduan/penilaian', [FeedbackController::class, 'store'])->name('panduan.feedback.store');
+Route::get('/konfirmasi-penilaian', [FeedbackController::class, 'confirmation'])->name('konfirmasi-penilaian');
+
+// Tanya Relawan & Tiket
+Route::get('/tanya-relawan', [TicketController::class, 'index'])->name('tanya-relawan');
+Route::post('/tanya-relawan', [TicketController::class, 'store'])->name('tanya-relawan.store');
+Route::get('/tiket-berhasil', [TicketController::class, 'success'])->name('tiket-berhasil');
+Route::post('/tiket/{ticketNumber}/selesai', [TicketController::class, 'markResolved'])->name('tiket.resolve');
+
+// Portal Pengelola (Auth)
+Route::get('/portal-login', [PortalAuthController::class, 'showLogin'])->name('portal-login');
+Route::post('/portal-login', [PortalAuthController::class, 'login'])->name('portal-login.submit');
+Route::post('/portal-logout', [PortalAuthController::class, 'logout'])->name('portal-logout');
+Route::redirect('/login', '/portal-login')->name('login');
+
+// Dashboard Admin
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
+    Route::get('/admin/laporan/csv', [DashboardController::class, 'exportCsv'])->name('admin.laporan.csv');
+    Route::redirect('/admin', '/admin/dashboard');
 });
 
-Route::get('/katalog', function () {
-    return view('katalog');
-})->name('katalog');
-
-Route::get('/tanya-relawan', function () {
-    return view('tanya-relawan');
-})->name('tanya-relawan');
-
-Route::get('/tiket-berhasil', function () {
-    return view('tiket-berhasil');
-})->name('tiket-berhasil');
-
-Route::get('/portal-login', function () {
-    return view('portal-login');
-})->name('portal-login');
-
-Route::get('/login', function () {
-    return redirect('/portal-login');
+// Panel Relawan Digital
+Route::middleware(['auth', 'role:volunteer,admin'])->group(function () {
+    Route::get('/relawan/tiket', [TicketWorkspaceController::class, 'index'])->name('relawan.tiket');
+    Route::post('/relawan/tiket/{ticket}/reply', [TicketWorkspaceController::class, 'reply'])->name('relawan.tiket.reply');
+    Route::redirect('/relawan', '/relawan/tiket');
 });
-
-Route::get('/admin/dashboard', function () {
-    return view('admin-dashboard');
-})->name('admin.dashboard');
-
-Route::get('/admin', function () {
-    return redirect('/admin/dashboard');
-});
-
-Route::get('/relawan/tiket', function () {
-    return view('relawan-panel');
-})->name('relawan.tiket');
-
-Route::get('/relawan', function () {
-    return redirect('/relawan/tiket');
-});
-
-Route::get('/konfirmasi-penilaian', function () {
-    return view('konfirmasi-penilaian');
-})->name('konfirmasi-penilaian');
-
-Route::get('/tentang', function () {
-    return view('tentang');
-})->name('tentang');
-
-Route::get('/tentang-kami', function () {
-    return redirect('/tentang');
-});
-
-Route::get('/panduan-detail', function () {
-    return view('panduan-detail');
-})->name('panduan.detail');
-
-Route::get('/panduan/{slug?}', function ($slug = null) {
-    return view('panduan-detail', ['slug' => $slug]);
-})->name('panduan.show');
