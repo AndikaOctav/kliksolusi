@@ -146,7 +146,7 @@
                 </div>
 
                 <span class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full bg-brand-successBg text-brand-successText text-xs font-semibold shrink-0">
-                    Antrean Contoh (Pratinjau)
+                    Panel Aktif
                 </span>
             </div>
         </header>

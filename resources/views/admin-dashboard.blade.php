@@ -175,7 +175,7 @@
                         >
                     </div>
                     <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-successBg text-brand-successText text-xs font-semibold">
-                        Data Contoh (Pratinjau)
+                        Sistem Aktif
                     </span>
                     <a
                         href="{{ route('admin.panduan.create') }}"
@@ -204,10 +204,6 @@
                     {{ session('guide_created') }}
                 </p>
             @endif
-            <!-- NOTICE BANNER -->
-            <p class="text-xs text-brand-secondary bg-brand-surface border border-brand-border rounded-xl px-4 py-2.5">
-                <strong>Catatan Pratinjau:</strong> Angka metrik di bawah ini adalah data contoh antarmuka sebelum terhubung ke basis data analitik produksi.
-            </p>
 
             <!-- KPI SUMMARY ROW -->
             <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" aria-label="Ringkasan metrik sistem">
@@ -310,7 +306,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                     <div>
                         <h2 id="heading-table" class="text-sm sm:text-base font-bold text-brand-dark">
-                            Daftar Panduan &amp; Ringkasan Interaksi [DATA CONTOH]
+                            Daftar Panduan &amp; Ringkasan Interaksi
                         </h2>
                         <p class="text-xs text-brand-muted">Klik judul untuk membuka tampilan detail panduan.</p>
                     </div>
@@ -331,7 +327,7 @@
                             <tr class="border-b border-brand-border text-[11px] font-bold uppercase tracking-wider text-brand-muted">
                                 <th class="py-3 pr-4">Judul Panduan</th>
                                 <th class="py-3 px-3">Kategori</th>
-                                <th class="py-3 px-3">Total Dilihat (Contoh)</th>
+                                <th class="py-3 px-3">Total Dilihat</th>
                                 <th class="py-3 px-3">Estimasi</th>
                                 <th class="py-3 pl-3">Status</th>
                             </tr>
@@ -460,7 +456,7 @@
 
             // CSV Download
             document.getElementById('download-report-btn').addEventListener('click', function () {
-                const lines = ['Judul Panduan,Kategori,Total Dilihat (Contoh),Estimasi'];
+                const lines = ['Judul Panduan,Kategori,Total Dilihat,Estimasi'];
                 rows.forEach(function (row) {
                     if (!row.classList.contains('hidden')) {
                         const cells = row.querySelectorAll('td');

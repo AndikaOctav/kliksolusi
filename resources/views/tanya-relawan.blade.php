@@ -293,7 +293,7 @@
                         Cek Status &amp; Jawaban Tiket
                     </h1>
                     <p class="mt-1.5 text-sm text-brand-secondary">
-                        Masukkan kode tiket konsultasi Anda (misal contoh tiket: <code class="px-1.5 py-0.5 rounded bg-brand-subtle text-brand-dark font-semibold">KS-2026-849</code>) untuk melihat status terbaru.
+                        Masukkan kode tiket konsultasi Anda (misal: <code class="px-1.5 py-0.5 rounded bg-brand-subtle text-brand-dark font-semibold">KS-2026-849</code>) untuk melihat status terbaru.
                     </p>
 
                     <form id="track-form" action="{{ route('tanya-relawan') }}" method="GET" class="mt-6 bg-brand-surface rounded-2xl border border-brand-border p-5 sm:p-6" novalidate>
