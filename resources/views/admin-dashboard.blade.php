@@ -259,7 +259,7 @@
                     </div>
 
                     <div class="space-y-4">
-                        @foreach ($topics as $topic)
+                        @forelse ($topics as $topic)
                             <div>
                                 <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
                                     <span class="font-semibold text-brand-dark">{{ $topic['label'] }}</span>
@@ -269,7 +269,9 @@
                                     <div class="h-full rounded-full bg-blue-600" style="width: {{ $topic['percent'] }}%"></div>
                                 </div>
                             </div>
-                        @endforeach
+                        @empty
+                            <p class="text-xs text-brand-muted py-4">Belum ada log pencarian pengunjung pada periode ini.</p>
+                        @endforelse
                     </div>
                 </section>
 

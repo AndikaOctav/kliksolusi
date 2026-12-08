@@ -44,20 +44,7 @@ class AnalyticsService
             ->get();
 
         if ($logs->isEmpty()) {
-            $topSolutions = Solution::query()
-                ->where('is_published', true)
-                ->orderByDesc('view_count')
-                ->limit($limit)
-                ->get();
-
-            $max = max(1, (int) ($topSolutions->first()?->view_count ?? 1));
-
-            return $topSolutions->map(fn ($s) => [
-                'label' => $s->title,
-                'count' => (int) $s->view_count,
-                'unit' => 'dilihat',
-                'percent' => (int) round(($s->view_count / $max) * 100),
-            ])->all();
+            return [];
         }
 
         $max = max(1, (int) ($logs->first()->total ?? 1));
